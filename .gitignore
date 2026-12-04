@@ -33,4 +33,8 @@ website_under_review_v3.csv
 .DS_Store
 Thumbs.db
 .vscode/
-Set-Location J:\Human_Aging_A\frontend
+# --- Operating system / editor files ---
+.DS_Store
+Thumbs.db
+.vscode/
+Set-Location JHuman_Aging_AIfronten.txt

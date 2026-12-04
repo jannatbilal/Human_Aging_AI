@@ -1,0 +1,262 @@
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f6fb;
+    color: #263445;
+}
+
+/* Header */
+.main-header {
+    background: linear-gradient(135deg, #102a43, #176b87);
+    color: white;
+    padding: 30px 40px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.main-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.main-header p {
+    color: #d5e8f0;
+    font-size: 15px;
+}
+
+/* Main container */
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* Section headings */
+h2 {
+    margin-bottom: 12px;
+    color: #173b57;
+}
+
+h3 {
+    color: #173b57;
+}
+
+/* Statistics cards */
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.statistics > div {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #176b87;
+}
+
+/* Search area */
+#gene-search {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+#gene-search:focus {
+    border-color: #176b87;
+}
+
+button {
+    background-color: #176b87;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 3px;
+}
+
+button:hover {
+    background-color: #104b63;
+}
+
+/* Gene ranking table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+th {
+    background-color: #173b57;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background-color: #edf6fa;
+}
+
+.gene-button {
+    background: none;
+    color: #08799b;
+    padding: 4px;
+    font-weight: bold;
+}
+
+.gene-button:hover {
+    background: none;
+    color: #104b63;
+    text-decoration: underline;
+}
+
+/* Search message */
+#search-message {
+    margin: 10px 0;
+    color: #176b87;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+    .main-header {
+        padding: 25px 20px;
+    }
+
+    .main-header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px;
+    }
+}
+.chart-container {
+    background: white;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    max-width: 850px;
+}
+
+.chart-container canvas {
+    max-height: 350px;
+}
+.statistics h2 {
+    font-size: 30px;
+    color: #176b87;
+    margin-bottom: 8px;
+}
+
+.statistics p {
+    font-size: 14px;
+    color: #64748b;
+}
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tbody tr:hover {
+    background-color: #e3f2f7;
+}
+
+th {
+    white-space: nowrap;
+}
+/* Gene details page */
+.gene-details {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.gene-details h1 {
+    color: #173b57;
+    margin-bottom: 8px;
+}
+
+.details-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.details-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #176b87;
+}
+
+.details-card h2 {
+    margin-bottom: 15px;
+}
+
+.details-card p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+.correlation-bar {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin: 12px 0;
+    position: relative;
+}
+
+.correlation-value {
+    position: absolute;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.correlation-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: #64748b;
+    z-index: 2;
+}

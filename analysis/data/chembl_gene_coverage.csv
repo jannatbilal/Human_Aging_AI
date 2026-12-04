@@ -1,0 +1,58 @@
+﻿gene_symbol,uniprot_accession,protein_name,human_single_protein_targets,direct_binding_assays_confidence_9,qualifying_activity_records,status
+ABLIM1,O14639,Actin-binding LIM protein 1,0,0,0,No qualifying human single-protein target found
+ADCK1,Q86TW2,AarF domain-containing protein kinase 1,1,6,245,Evidence records retrieved
+ANO9,A1A5B4,Anoctamin-9,0,0,0,No qualifying human single-protein target found
+BATF3,Q9NR55,Basic leucine zipper transcriptional factor ATF-like 3,0,0,0,No qualifying human single-protein target found
+CAPN3,P20807,Calpain-3,0,0,0,No qualifying human single-protein target found
+CAPRIN1,Q14444,Caprin-1,1,2,1,Evidence records retrieved
+CC2D1B,Q5T0F9,Coiled-coil and C2 domain-containing protein 1B,0,0,0,No qualifying human single-protein target found
+CCDC120,Q96HB5,Coiled-coil domain-containing protein 120,0,0,0,No qualifying human single-protein target found
+CD248,Q9HCU0,Endosialin,1,0,0,Human target found; no qualifying assays
+CD7,P09564,T-cell antigen CD7,0,0,0,No qualifying human single-protein target found
+CD70,P32970,CD70 antigen,1,0,0,Human target found; no qualifying assays
+CD8B,P10966,T-cell surface glycoprotein CD8 beta chain,0,0,0,No qualifying human single-protein target found
+CEP164,Q9UPV0,Centrosomal protein of 164 kDa,0,0,0,No qualifying human single-protein target found
+CIC,Q96RK0,Protein capicua homolog,0,0,0,No qualifying human single-protein target found
+CISH,Q9NSE2,Cytokine-inducible SH2-containing protein,0,0,0,No qualifying human single-protein target found
+CLCF1,Q9UBD9,Cardiotrophin-like cytokine factor 1,0,0,0,No qualifying human single-protein target found
+COL9A2,Q14055,Collagen alpha-2(IX) chain,0,0,0,No qualifying human single-protein target found
+DLST,P36957,"Dihydrolipoyllysine-residue succinyltransferase component of 2-oxoglutarate dehydrogenase complex, mitochondrial",1,1,1,Evidence records retrieved
+DNA2,P51530,DNA replication ATP-dependent helicase/nuclease DNA2,1,23,7,Evidence records retrieved
+DRD3,P35462,Dopamine receptor D3,1,751,5941,Evidence records retrieved
+ERBB2IP,Q96RT1,Erbin,0,0,0,No qualifying human single-protein target found
+G3BP1,Q13283,Ras GTPase-activating protein-binding protein 1,1,1,1,Evidence records retrieved
+GAA,P10253,Lysosomal alpha-glucosidase,1,95,132,Evidence records retrieved
+GHITM,Q9H3K2,Growth hormone-inducible transmembrane protein,1,1,2,Evidence records retrieved
+GIYD1,Q9BQ83,Structure-specific endonuclease subunit SLX1,0,0,0,No qualifying human single-protein target found
+IFRD1,O00458,Interferon-related developmental regulator 1,0,0,0,No qualifying human single-protein target found
+IL15,P40933,Interleukin-15,1,5,46,Evidence records retrieved
+JAK1,P23458,Tyrosine-protein kinase JAK1,1,1057,15902,Evidence records retrieved
+KBTBD7,Q8WVZ9,Kelch repeat and BTB domain-containing protein 7,0,0,0,No qualifying human single-protein target found
+KCMF1,Q9P0J7,E3 ubiquitin-protein ligase KCMF1,0,0,0,No qualifying human single-protein target found
+LGALS1,P09382,Galectin-1,1,92,325,Evidence records retrieved
+LMBR1,Q8WVP7,Limb region 1 protein homolog,0,0,0,No qualifying human single-protein target found
+MATR3,P43243,Matrin-3,1,7,3,Evidence records retrieved
+MKRN2,Q9H000,E3 ubiquitin-protein ligase makorin-2,0,0,0,No qualifying human single-protein target found
+MTCH1,Q9NZJ7,Mitochondrial carrier homolog 1,0,0,0,No qualifying human single-protein target found
+PHGDH,O43175,D-3-phosphoglycerate dehydrogenase,1,114,728,Evidence records retrieved
+PRPF6,O94906,Pre-mRNA-processing factor 6,1,8,4,Evidence records retrieved
+PTPRC,P08575,Receptor-type tyrosine-protein phosphatase C,1,52,119,Evidence records retrieved
+RCN2,Q14257,Reticulocalbin-2,0,0,0,No qualifying human single-protein target found
+RNF38,Q9H0F5,E3 ubiquitin-protein ligase RNF38,0,0,0,No qualifying human single-protein target found
+SERPINE2,P07093,Glia-derived nexin,0,0,0,No qualifying human single-protein target found
+SHROOM4,Q9ULL8,Protein Shroom4,0,0,0,No qualifying human single-protein target found
+SLC16A10,Q8TF71,Monocarboxylate transporter 10,0,0,0,No qualifying human single-protein target found
+SRP54,P61011,Signal recognition particle subunit SRP54,1,2,1,Evidence records retrieved
+SUPT5H,O00267,Transcription elongation factor SPT5,0,0,0,No qualifying human single-protein target found
+TCEA1,P23193,Transcription elongation factor A protein 1,1,1,1,Evidence records retrieved
+TDP1,Q9NUW8,Tyrosyl-DNA phosphodiesterase 1,1,102,651,Evidence records retrieved
+TNRC6C,Q9HCJ0,Trinucleotide repeat-containing gene 6C protein,0,0,0,No qualifying human single-protein target found
+TRIM13,O60858,E3 ubiquitin-protein ligase TRIM13,0,0,0,No qualifying human single-protein target found
+TSGA14,Q9BYV8,Centrosomal protein of 41 kDa,0,0,0,No qualifying human single-protein target found
+TWSG1,Q9GZX9,Twisted gastrulation protein homolog 1,0,0,0,No qualifying human single-protein target found
+UBXN11,Q5T124,UBX domain-containing protein 11,1,1,0,Assays found; no qualifying activity records
+VPS41,P49754,Vacuolar protein sorting-associated protein 41 homolog,0,0,0,No qualifying human single-protein target found
+ZFYVE21,Q9BQ24,Zinc finger FYVE domain-containing protein 21,0,0,0,No qualifying human single-protein target found
+ZMAT3,Q9HA38,Zinc finger matrin-type protein 3,0,0,0,No qualifying human single-protein target found
+EZH2,Q15910,Histone-lysine N-methyltransferase EZH2,1,610,1372,Evidence records retrieved
+FGFRL1,Q8N441,Fibroblast growth factor receptor-like 1,0,0,0,No qualifying human single-protein target found

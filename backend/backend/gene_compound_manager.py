@@ -43,6 +43,39 @@ def ensure_review_status_column(conn):
         """)
 
 
+# V3 (2026-12-04): optional columns for Under review / Uncertain display.
+# Same IF NOT EXISTS pattern as ensure_review_status_column().
+# All columns are TEXT, nullable, no default. Existing rows are untouched.
+V3_LINK_COLUMNS = [
+    ("source_url", "TEXT"),
+    ("proof_level", "TEXT"),
+    ("aging_evidence", "TEXT"),
+    ("activity_value", "TEXT"),
+    ("limitations_text", "TEXT"),
+    ("chembl_assay_id", "TEXT"),
+]
+
+
+def ensure_v3_link_columns(conn):
+    columns = {
+        row["name"]
+        for row in conn.execute(
+            "PRAGMA table_info(gene_compound_links)"
+        ).fetchall()
+    }
+
+    if not columns:
+        raise RuntimeError(
+            "gene_compound_links table does not exist."
+        )
+
+    for column, definition in V3_LINK_COLUMNS:
+        if column not in columns:
+            conn.execute(
+                f"ALTER TABLE gene_compound_links "
+                f"ADD COLUMN {column} {definition}"
+            )
+
 
 def add_gene_compound_relationship(
     gene_symbol,
@@ -52,7 +85,13 @@ def add_gene_compound_relationship(
     evidence_type,
     evidence_notes=None,
     pubmed_id=None,
-    doi=None
+    doi=None,
+    source_url=None,
+    proof_level=None,
+    aging_evidence=None,
+    activity_value=None,
+    limitations_text=None,
+    chembl_assay_id=None
 ):
     required = {
         "gene_symbol": gene_symbol,
@@ -74,6 +113,27 @@ def add_gene_compound_relationship(
 
     if doi is not None and not isinstance(doi, str):
         raise ValueError("DOI must be text.")
+
+    # V3 optional fields: text or None only, never invented values.
+    for _field, _value in (
+        ("source_url", source_url),
+        ("proof_level", proof_level),
+        ("aging_evidence", aging_evidence),
+        ("activity_value", activity_value),
+        ("limitations_text", limitations_text),
+        ("chembl_assay_id", chembl_assay_id),
+    ):
+        if _value is not None and not isinstance(_value, str):
+            raise ValueError(f"{_field} must be text.")
+
+    if proof_level is not None and proof_level.strip() not in (
+        "verified_from_source",
+        "source_claim_unverified",
+    ):
+        raise ValueError(
+            "proof_level must be 'verified_from_source' or "
+            "'source_claim_unverified'."
+        )
 
     gene_symbol = gene_symbol.strip()
     compound_name = compound_name.strip()
@@ -99,12 +159,45 @@ def add_gene_compound_relationship(
         else None
     )
 
+    # V3 optional fields: strip, or None when blank. Blank stays blank.
+    source_url = (
+        source_url.strip() or None
+        if source_url is not None
+        else None
+    )
+    proof_level = (
+        proof_level.strip() or None
+        if proof_level is not None
+        else None
+    )
+    aging_evidence = (
+        aging_evidence.strip() or None
+        if aging_evidence is not None
+        else None
+    )
+    activity_value = (
+        activity_value.strip() or None
+        if activity_value is not None
+        else None
+    )
+    limitations_text = (
+        limitations_text.strip() or None
+        if limitations_text is not None
+        else None
+    )
+    chembl_assay_id = (
+        chembl_assay_id.strip() or None
+        if chembl_assay_id is not None
+        else None
+    )
+
     conn = get_connection()
 
     try:
         conn.execute("BEGIN IMMEDIATE")
 
         ensure_review_status_column(conn)
+        ensure_v3_link_columns(conn)
 
         gene = conn.execute("""
             SELECT gene_id, gene_symbol
@@ -233,9 +326,15 @@ def add_gene_compound_relationship(
                 evidence_type,
                 pubmed_id,
                 doi,
+                source_url,
+                proof_level,
+                aging_evidence,
+                activity_value,
+                limitations_text,
+                chembl_assay_id,
                 review_status
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')
         """, (
             gene["gene_id"],
             compound["compound_id"],
@@ -244,7 +343,13 @@ def add_gene_compound_relationship(
             evidence_notes,
             evidence_type,
             pubmed_id,
-            doi
+            doi,
+            source_url,
+            proof_level,
+            aging_evidence,
+            activity_value,
+            limitations_text,
+            chembl_assay_id
         ))
 
         link_id = cursor.lastrowid
@@ -286,6 +391,7 @@ def get_gene_compound_relationships(
 
     try:
         ensure_review_status_column(conn)
+        ensure_v3_link_columns(conn)
 
         query = """
             SELECT
@@ -299,6 +405,12 @@ def get_gene_compound_relationships(
                 l.evidence_notes,
                 l.pubmed_id,
                 l.doi,
+                l.source_url,
+                l.proof_level,
+                l.aging_evidence,
+                l.activity_value,
+                l.limitations_text,
+                l.chembl_assay_id,
                 COALESCE(l.review_status, 'pending') AS review_status
             FROM gene_compound_links l
             JOIN genes g ON g.gene_id = l.gene_id
@@ -347,6 +459,7 @@ def get_compound_gene_relationships(
 
     try:
         ensure_review_status_column(conn)
+        ensure_v3_link_columns(conn)
 
         compound = conn.execute("""
             SELECT compound_id, compound_name
@@ -372,6 +485,12 @@ def get_compound_gene_relationships(
                 l.evidence_notes,
                 l.pubmed_id,
                 l.doi,
+                l.source_url,
+                l.proof_level,
+                l.aging_evidence,
+                l.activity_value,
+                l.limitations_text,
+                l.chembl_assay_id,
                 COALESCE(l.review_status, 'pending') AS review_status
             FROM gene_compound_links l
             JOIN compounds c ON c.compound_id = l.compound_id

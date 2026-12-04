@@ -1,0 +1,35 @@
+# Human Aging AI — files NOT to show on GitHub
+# Put this file in the main project folder: J:\Human_Aging_AI\.gitignore
+# Files listed here stay on your computer, but are NOT pushed to GitHub.
+# NOTE: .gitignore only stops FUTURE pushes.
+# If a file is already on GitHub, you must also untrack it once (see README below).
+
+# --- Not professional / internal notes ---
+original_command.txt
+
+# --- Local database and backups (never push these) ---
+backend/database/*.db
+backend/database/*.bak
+*.db
+*.bak
+
+# --- Node modules (very large, not your code) ---
+frontend/node_modules/
+node_modules/
+
+# --- Python cache ---
+__pycache__/
+*.pyc
+
+# --- Secrets and local settings ---
+.env
+*.env
+
+# --- Import scripts and working CSVs (keep them outside the project if you can) ---
+import_v3_pending.py
+website_under_review_v3.csv
+
+# --- Operating system / editor files ---
+.DS_Store
+Thumbs.db
+.vscode/

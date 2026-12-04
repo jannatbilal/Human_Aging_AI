@@ -26,48 +26,57 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Display statistics and gene ranking table
         app.innerHTML = `
-            <h1>Human Aging AI Platform</h1>
-            <p>Gene analysis statistics from the research database</p>
+            <header class="dashboard-header">
+                <h1>Human Aging AI Platform</h1>
+                <p class="dashboard-subtitle">Aging genes &rarr; proteins &rarr; prioritized anti-aging compounds, with proof. Research prioritization only — not a claim that a compound reverses aging or is clinically effective.</p>
+                <span class="dashboard-note">New compounds are shown as under review, not approved.</span>
+            </header>
 
             <div class="statistics">
-                <div>
-                    <h2>${stats.total_genes}</h2>
-                    <p>Total Candidate Genes</p>
+                <div class="stat-card stat-card--navy">
+                    <div class="stat-value">${stats.total_genes}</div>
+                    <p class="stat-label">Total Candidate Genes</p>
                 </div>
 
-                <div>
-                    <h2>${stats.significant_genes}</h2>
-                    <p>Statistically Significant</p>
+                <div class="stat-card stat-card--teal">
+                    <div class="stat-value">${stats.significant_genes}</div>
+                    <p class="stat-label">Statistically Significant</p>
                 </div>
 
-                <div>
-                    <h2>${stats.exploratory_genes}</h2>
-                    <p>Exploratory Genes</p>
+                <div class="stat-card stat-card--teal">
+                    <div class="stat-value">${stats.exploratory_genes}</div>
+                    <p class="stat-label">Exploratory Genes</p>
                 </div>
 
-                <div>
-                    <h2>${stats.increasing_with_age}</h2>
-                    <p>Increasing With Age</p>
+                <div class="stat-card stat-card--green">
+                    <div class="stat-value">${stats.increasing_with_age}</div>
+                    <p class="stat-label">Increasing With Age</p>
                 </div>
 
-                <div>
-                    <h2>${stats.decreasing_with_age}</h2>
-                    <p>Decreasing With Age</p>
+                <div class="stat-card stat-card--rose">
+                    <div class="stat-value">${stats.decreasing_with_age}</div>
+                    <p class="stat-label">Decreasing With Age</p>
                 </div>
             </div>
 
-            <hr>
+            <div class="charts-grid">
 <div class="chart-container">
     <h2>Gene Correlation Distribution</h2>
     <p>Distribution of correlation values across 100 candidate genes</p>
     <canvas id="correlationHistogram"></canvas>
 </div>
-            <h2>Gene Ranking</h2>
-            <p>
+<div class="chart-container">
+    <h2>Top 10 Genes by Correlation</h2>
+    <p>Strongest age associations, by absolute Spearman correlation</p>
+    <canvas id="topGenesChart"></canvas>
+</div>
+            </div>
+            <h2 class="section-title">Gene Ranking</h2>
+            <p class="section-lead">
                 ${rankingData.total_ranked_genes} candidate genes
                 ranked by adjusted p-value.
             </p>
-            <div style="margin: 15px 0;">
+            <div class="table-toolbar">
             <select id="age-filter" style="padding: 10px; margin: 5px;">
     <option value="all">All Genes</option>
     <option value="increasing">Increasing With Age</option>
@@ -195,6 +204,60 @@ if (histogramCanvas && typeof Chart !== "undefined") {
                     title: {
                         display: true,
                         text: "Number of genes"
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Top 10 genes by absolute Spearman correlation (horizontal bar chart)
+const topGenes = genes
+    .filter(gene => Number.isFinite(Number(gene.spearman_correlation)))
+    .slice()
+    .sort((a, b) => Math.abs(Number(b.spearman_correlation)) - Math.abs(Number(a.spearman_correlation)))
+    .slice(0, 10);
+
+const topGenesCanvas = document.getElementById("topGenesChart");
+
+if (topGenesCanvas && typeof Chart !== "undefined") {
+    new Chart(topGenesCanvas, {
+        type: "bar",
+        data: {
+            labels: topGenes.map(gene => gene.symbol),
+            datasets: [{
+                label: "Spearman correlation",
+                data: topGenes.map(gene => Number(gene.spearman_correlation)),
+                backgroundColor: topGenes.map(gene =>
+                    Number(gene.spearman_correlation) >= 0 ? "#16a34a" : "#e11d48"
+                ),
+                borderRadius: 5
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: context => `Spearman correlation: ${Number(context.raw).toFixed(4)}`
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Spearman correlation"
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: "Gene"
                     }
                 }
             }
@@ -366,8 +429,11 @@ console.log("Compounds received in gene details:", compoundsData.compounds);
     ${
         compound.review_status === "approved"
             ? "Approved"
-            : compound.review_status === "pending"
-                ? "Under review"
+                : (compound.review_status === "pending"
+                    && compound.proof_level === "source_claim_unverified")
+                ? "Uncertain — needs manual review"
+                : compound.review_status === "pending"
+                ? "Scientific evidence — under review"
                 : "Not available"
     }
 </p>
@@ -391,6 +457,38 @@ console.log("Compounds received in gene details:", compoundsData.compounds);
             : "Not available"
     }
 </p>
+
+                            <p><strong>Source:</strong>
+    ${
+        compound.source_url
+            ? `<a href="${compound.source_url}" target="_blank" rel="noopener noreferrer">Source record</a>`
+            : compound.pubmed_id
+            ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(compound.pubmed_id)}/" target="_blank" rel="noopener noreferrer">PubMed</a>`
+            : compound.doi
+            ? `<a href="https://doi.org/${encodeURIComponent(compound.doi)}" target="_blank" rel="noopener noreferrer">DOI</a>`
+            : "Not available"
+    }
+</p>
+
+                            <p><strong>Proof level:</strong>
+                                ${compound.proof_level === "verified_from_source"
+                                    ? "Verified from source"
+                                    : compound.proof_level === "source_claim_unverified"
+                                    ? "Source claim unverified — needs manual review"
+                                    : "Not available"}
+                            </p>
+
+                            <p><strong>Aging evidence:</strong>
+                                ${compound.aging_evidence || "Not available"}
+                            </p>
+
+                            <p><strong>Activity:</strong>
+                                ${compound.activity_value || "Not available"}
+                            </p>
+
+                            <p><strong>Limitations:</strong>
+                                ${compound.limitations_text || "Not available"}
+                            </p>
 
                             <hr>
                         </div>
@@ -499,7 +597,7 @@ app.innerHTML = `
             <div>
                 <p>
                     <strong>UniProt accession:</strong>
-                    <a href="${protein.source_url}" target="_blank" rel="noopener noreferrer">
+                    <a href="${protein.source_url && !protein.source_url.includes('rest.uniprot.org') ? protein.source_url : `https://www.uniprot.org/uniprotkb/${protein.accession}/entry`}" target="_blank" rel="noopener noreferrer">
                         ${protein.accession}
                     </a>
                 </p>
@@ -508,13 +606,17 @@ app.innerHTML = `
                     ${protein.protein_name || "Not available"}
                 </p>
 
-                <p><strong>Sequence length:</strong>
-                    ${protein.sequence_length || "Not available"} amino acids
-                </p>
+                ${protein.sequence_length
+                    ? `<p><strong>Sequence length:</strong>
+                    ${protein.sequence_length} amino acids
+                </p>`
+                    : ""}
 
-                <p><strong>Relationship:</strong>
-                    ${protein.relationship_type || "Not available"}
-                </p>
+                ${protein.relationship_type
+                    ? `<p><strong>Relationship:</strong>
+                    ${protein.relationship_type}
+                </p>`
+                    : ""}
             </div>
         `).join("")
         : "<p>No mapped protein available.</p>"

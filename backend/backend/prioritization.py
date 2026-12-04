@@ -42,6 +42,23 @@ def _build_compound_score(item):
     return item
 
 
+def _build_pending_compound_score(item):
+    """Score a pending link with the same completeness scorer.
+
+    The score is metadata completeness only (max 60), exactly as for
+    approved links. The support_status is then replaced so a pending
+    record can never be read as approved.
+    """
+    item = _build_compound_score(item)
+    item["support_status"] = "Pending — under review, not approved"
+    item["pending_note"] = (
+        "Pending relationship. It has not been approved, and it does "
+        "not establish a validated protein target, clinical "
+        "effectiveness, or anti-aging benefit."
+    )
+    return item
+
+
 def prioritize_compounds(gene_symbol: str):
     gene_symbol = (gene_symbol or "").strip()
 
@@ -238,6 +255,88 @@ def prioritize_compounds(gene_symbol: str):
         ).fetchall()
 
         # -------------------------------------------------
+        # 4b. Pending compound relationships (NEW — V3, 2026-12-04)
+        # Same query shape as section 4, except:
+        #   * review_status = 'pending' instead of 'approved', and
+        #   * NO requirement for matching approved research_evidence.
+        # Pending does not establish validity. The approved list in
+        # section 4 is untouched by this section.
+        # -------------------------------------------------
+
+        _v3_columns = [
+            column
+            for column in (
+                "source_url",
+                "proof_level",
+                "aging_evidence",
+                "activity_value",
+                "limitations_text",
+                "chembl_assay_id",
+            )
+            if column
+            in {
+                row[1]
+                for row in conn.execute(
+                    "PRAGMA table_info(gene_compound_links)"
+                ).fetchall()
+            }
+        ]
+        _pending_select = ", ".join(
+            [
+                "c.compound_id",
+                "c.compound_name",
+                "c.compound_type",
+                "c.description",
+                "l.link_id",
+                "l.relationship_type",
+                "l.evidence_source",
+                "l.evidence_notes",
+                "l.evidence_type",
+                "l.pubmed_id",
+                "l.doi",
+                "l.review_status",
+            ]
+            + [f"l.{column}" for column in _v3_columns]
+        )
+        pending_rows = conn.execute(
+            f"""
+            SELECT {_pending_select}
+            FROM gene_compound_links l
+            JOIN compounds c
+                ON c.compound_id = l.compound_id
+            WHERE l.gene_id = ?
+              AND l.review_status = 'pending'
+            ORDER BY c.compound_name COLLATE NOCASE
+            """,
+            (gene["gene_id"],),
+        ).fetchall()
+
+        pending_results = []
+        for row in pending_rows:
+            pending_item = dict(row)
+            for column in (
+                "source_url",
+                "proof_level",
+                "aging_evidence",
+                "activity_value",
+                "limitations_text",
+                "chembl_assay_id",
+            ):
+                pending_item.setdefault(column, None)
+            pending_item = _build_pending_compound_score(pending_item)
+            pending_results.append(pending_item)
+
+        pending_results.sort(
+            key=lambda item: (
+                -item["evidence_completeness_score"],
+                (item["compound_name"] or "").lower(),
+            )
+        )
+
+        for rank, pending_item in enumerate(pending_results, start=1):
+            pending_item["rank"] = rank
+
+        # -------------------------------------------------
         # 5. Evidence completeness scoring
         # -------------------------------------------------
 
@@ -285,6 +384,20 @@ def prioritize_compounds(gene_symbol: str):
             },
 
             "total_compounds": len(results),
+
+            "pending_compounds": pending_results,
+
+            "total_pending_compounds": len(pending_results),
+
+            "pending_note": (
+                "Pending compounds are under review and are listed "
+                "separately from approved compounds. A pending record "
+                "does not establish a validated protein target, "
+                "clinical effectiveness, or anti-aging benefit. "
+                "Uncertain records (proof_level "
+                "'source_claim_unverified') need manual review before "
+                "any approval."
+            ),
 
             "scoring_method": (
                 "Scores measure completeness of compound-specific "

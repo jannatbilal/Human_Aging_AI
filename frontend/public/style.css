@@ -472,4 +472,122 @@ body {
     .dashboard-header h1 {
         font-size: 24px;
     }
+
+    .dashboard-header p {
+        font-size: 14px;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 26px;
+    }
+
+    .table-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-toolbar select,
+    .table-toolbar input,
+    .table-toolbar button {
+        width: 100%;
+    }
+
+    .gene-details {
+        padding: 12px;
+    }
+
+    .details-card {
+        padding: 16px;
+    }
+}
+
+/* Responsive — mobile phones */
+@media (max-width: 600px) {
+    .main-header {
+        padding: 22px 16px;
+    }
+
+    .main-header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 18px 0;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 24px;
+    }
+
+    .chart-container {
+        padding: 16px;
+        margin: 18px 0;
+    }
+
+    .chart-container canvas {
+        max-height: 260px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px 8px;
+    }
+
+    /* Table scrolls sideways on a phone, instead of breaking the page */
+    .table-wrapper,
+    div[style*="overflow-x"] {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .gene-details h1 {
+        font-size: 22px;
+    }
+
+    .details-card h2 {
+        font-size: 18px;
+    }
+
+    button {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+/* Responsive — very small phones */
+@media (max-width: 480px) {
+    .statistics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    .chart-container canvas {
+        max-height: 220px;
+    }
+
+    #gene-search {
+        width: 100%;
+    }
 }

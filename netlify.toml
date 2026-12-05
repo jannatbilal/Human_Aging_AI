@@ -1,0 +1,17 @@
+# Netlify — Human Aging AI frontend
+# Put this file in the main project folder: J:\Human_Aging_AI\netlify.toml
+# Replace YOUR-BACKEND-URL below with your real backend link
+# (for example, https://human-aging-ai-backend.onrender.com
+#  or https://jannatbilal.pythonanywhere.com)
+# Do NOT put a trailing / at the end of the backend URL.
+# Do NOT put /api at the end of the backend URL.
+
+[build]
+  publish = "frontend/public"
+  command = ""
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND-URL/:splat"
+  status = 200
+  force = true

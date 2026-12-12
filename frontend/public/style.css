@@ -591,3 +591,29 @@ body {
         width: 100%;
     }
 }
+
+/* ============================================================
+   Age Prediction + Related Work + Limitations (2026-12-12)
+   Added styles only; all classes above unchanged.
+   Palette stays navy/teal: #102a43, #173b57, #176b87.
+   ============================================================ */
+.dashboard-framework{color:#ffffff;font-size:16px;font-weight:600;max-width:820px;margin-bottom:12px}
+.dashboard-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dashboard-nav a{color:#eaf4f8;text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.10)}
+.dashboard-nav a:hover{background:rgba(255,255,255,.22)}
+.info-section{background:#fff;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,.06);border-left:4px solid #176b87;padding:26px;margin:28px 0}
+.info-section h3{margin:22px 0 10px;font-size:18px}
+.info-section p{margin:10px 0;line-height:1.65}
+.info-callout{background:#edf6fa;border:1px solid #bcd9e6;border-radius:10px;padding:14px 16px;margin:16px 0;line-height:1.6}
+.info-warning{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #d97757;border-radius:10px;padding:14px 16px;margin:16px 0;line-height:1.6}
+.info-note{color:#475569;font-size:14px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px}
+.info-table{min-width:720px;margin-top:0}
+.info-table td{vertical-align:top;line-height:1.5}
+.info-table a{color:#08799b;word-break:break-word}
+.info-limitations{border-left-color:#d97757}
+.info-list{margin:10px 0 10px 20px;line-height:1.7}
+.info-list li{margin:8px 0}
+@media (max-width:800px){.info-section{padding:20px 16px}.info-table{min-width:640px;font-size:13px}}
+@media (max-width:600px){.dashboard-framework{font-size:15px}.dashboard-nav a{padding:6px 10px}.info-section{padding:16px 12px;margin:20px 0}.info-table{min-width:560px}}
+@media (max-width:480px){.info-section h3{font-size:16px}.info-table{min-width:520px}}

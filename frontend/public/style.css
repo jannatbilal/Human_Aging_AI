@@ -617,3 +617,259 @@ body {
 @media (max-width:800px){.info-section{padding:20px 16px}.info-table{min-width:640px;font-size:13px}}
 @media (max-width:600px){.dashboard-framework{font-size:15px}.dashboard-nav a{padding:6px 10px}.info-section{padding:16px 12px;margin:20px 0}.info-table{min-width:560px}}
 @media (max-width:480px){.info-section h3{font-size:16px}.info-table{min-width:520px}}
+
+/* ============================================================
+   Final Prioritization + professional design polish
+   (step 5, 2026-12-12)
+   Added/override styles only; all existing sections, content
+   and honest numbers are preserved. No external fonts, images
+   or libraries are added, so Netlify static hosting is unchanged.
+   Palette stays navy/teal/green/rose on a light background,
+   with dark text for accessible contrast. Existing responsive
+   breakpoints (800px / 600px / 480px) are kept and extended.
+   ============================================================ */
+:root{
+  --ha-navy:#102a43; --ha-navy-2:#173b57; --ha-teal:#176b87;
+  --ha-teal-dark:#104b63; --ha-ink:#263445; --ha-muted:#52667a;
+  --ha-border:#d9e4ec; --ha-surface:#ffffff; --ha-soft:#edf6fa;
+  --ha-green:#15803d; --ha-rose:#be123c; --ha-amber:#92400e;
+  --ha-shadow:0 6px 22px rgba(16,42,67,.09);
+  --ha-shadow-hover:0 10px 28px rgba(16,42,67,.14);
+  --ha-radius:14px;
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ha-ink);
+  background:linear-gradient(180deg,#eaf2f8 0,#f3f6fb 260px,#f3f6fb 100%);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:#08799b}
+a:hover{color:var(--ha-teal-dark)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid rgba(23,107,135,.45);outline-offset:2px;
+}
+/* Attractive, teacher-ready hero header */
+.dashboard-header{
+  background:
+    radial-gradient(circle at 88% 12%,rgba(255,255,255,.20),transparent 34%),
+    linear-gradient(135deg,var(--ha-navy) 0,var(--ha-navy-2) 52%,var(--ha-teal) 100%);
+  border-radius:18px;padding:38px 34px;box-shadow:var(--ha-shadow-hover);
+}
+.dashboard-header h1{font-size:34px;letter-spacing:-.02em}
+.dashboard-framework{font-size:17px;line-height:1.55}
+.dashboard-subtitle{line-height:1.65}
+.dashboard-nav{gap:9px}
+.dashboard-nav a{
+  padding:8px 14px;font-size:13.5px;transition:background .15s ease,transform .15s ease;
+}
+.dashboard-nav a:hover{transform:translateY(-1px)}
+.dashboard-note{line-height:1.5}
+/* Stat cards */
+.statistics{gap:18px}
+.statistics>div,.stat-card{
+  border:1px solid var(--ha-border);border-left:none;border-radius:var(--ha-radius);
+  box-shadow:var(--ha-shadow);padding:24px 22px;
+}
+.stat-card .stat-value{font-size:34px;letter-spacing:-.02em}
+.stat-card .stat-label{color:var(--ha-muted)}
+/* Cards and sections */
+.chart-container,.info-section,.details-card{
+  border:1px solid var(--ha-border);border-radius:var(--ha-radius);
+  box-shadow:var(--ha-shadow);
+}
+.info-section{padding:30px}
+.info-section .section-title,.section-title{
+  color:var(--ha-navy-2);letter-spacing:-.015em;line-height:1.25;
+}
+.section-lead{color:var(--ha-muted);line-height:1.65;max-width:920px}
+.details-card{border-left:4px solid var(--ha-teal)}
+.compound-item{
+  background:#fbfdff;border:1px solid var(--ha-border);border-radius:12px;
+  padding:18px 20px;margin:16px 0;
+}
+.compound-item h3{margin-bottom:10px;line-height:1.4}
+.compound-item hr{display:none}
+/* Toolbar, buttons and gene links */
+.table-toolbar{
+  border-color:var(--ha-border);border-radius:var(--ha-radius);
+  box-shadow:var(--ha-shadow);padding:14px;
+}
+button{border-radius:8px;font-weight:600;transition:background .15s ease,transform .15s ease}
+button:hover{transform:translateY(-1px)}
+.gene-button{font-size:14.5px;border-radius:6px}
+.gene-button:hover{transform:none}
+/* Readable tables */
+.table-scroll{
+  border:1px solid var(--ha-border);border-radius:12px;background:#fff;
+  box-shadow:0 2px 10px rgba(16,42,67,.05);
+}
+.info-table,table{font-size:14px}
+th{
+  background:linear-gradient(180deg,var(--ha-navy-2),#12314d);
+  color:#fff;font-weight:700;letter-spacing:.01em;
+}
+td{color:var(--ha-ink);line-height:1.55}
+tbody tr:nth-child(even){background:#f7fafc}
+tbody tr:hover{background:#e9f4f9}
+.priority-table{min-width:940px}
+.priority-table td:first-child{font-weight:800;color:var(--ha-navy-2);text-align:center}
+.priority-score{
+  display:inline-block;background:linear-gradient(135deg,var(--ha-teal),var(--ha-teal-dark));
+  color:#fff;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap;
+  box-shadow:0 3px 9px rgba(23,107,135,.28);
+}
+.priority-breakdown{color:#43586c;font-size:13px;line-height:1.55}
+.priority-muted{color:var(--ha-muted);font-size:13px}
+/* Evidence and review badges: colour supports the words, never replaces them */
+.badge-evidence,.badge-review{
+  display:inline-block;border-radius:999px;padding:3px 9px;margin:4px 2px 2px 0;
+  font-size:12px;font-weight:700;line-height:1.35;white-space:normal;
+}
+.badge-evidence--direct{background:#0f4c5c;color:#fff}
+.badge-evidence--functional{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.badge-evidence--screening{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.badge-evidence--computational{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.badge-evidence--indirect,.badge-evidence--other{background:#e2e8f0;color:#334155;border:1px solid #cbd5e1}
+.badge-review{background:#fff7ed;color:#9a3412;border:1px solid #fdba74}
+.info-callout{border-radius:12px}
+.info-warning{border-radius:12px;color:#5b3a1e}
+.info-note{color:#43586c;line-height:1.65}
+/* Tablet: keep existing 800px behaviour, tighten hero/cards */
+@media (max-width:800px){
+  .dashboard-header{padding:28px 22px;border-radius:16px}
+  .dashboard-header h1{font-size:27px}
+  .info-section{padding:22px 18px}
+  .priority-table{min-width:780px}
+  .statistics{gap:14px}
+}
+/* Mobile: keep existing 600px behaviour, readable stacked controls */
+@media (max-width:600px){
+  .dashboard-header{padding:24px 18px}
+  .dashboard-header h1{font-size:24px}
+  .dashboard-framework{font-size:15.5px}
+  .dashboard-nav a{padding:7px 11px;font-size:13px}
+  .info-section{padding:18px 14px;margin:20px 0}
+  .priority-table{min-width:660px}
+  .compound-item{padding:15px 14px}
+  .stat-card .stat-value{font-size:27px}
+}
+/* Very small phones: keep existing 480px behaviour */
+@media (max-width:480px){
+  .dashboard-header{padding:20px 15px;border-radius:14px}
+  .dashboard-header h1{font-size:21px}
+  .dashboard-note{display:block;text-align:center}
+  .priority-table{min-width:600px}
+  .badge-evidence,.badge-review{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stat-card,.dashboard-nav a,button{transition:none}
+  .stat-card:hover,.dashboard-nav a:hover,button:hover{transform:none}
+}
+
+/* ============================================================
+   Tabbed website — shopping-style category pages (2026-12-12)
+   Added styles only. One tab page shows at a time; the sticky
+   category nav stays visible like a shopping website menu.
+   No external fonts/images/libraries. Existing 800/600/480px
+   breakpoints are kept and extended below.
+   ============================================================ */
+[hidden]{display:none!important}
+/* Sticky category nav */
+.tab-nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.96);
+  border:1px solid var(--ha-border);border-radius:14px;
+  box-shadow:0 8px 24px rgba(16,42,67,.12);
+  padding:10px;margin:0 0 22px;
+}
+.tab-nav-inner{
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;padding-bottom:2px;
+}
+.tab-button{
+  flex:0 0 auto;background:#edf6fa;color:var(--ha-navy-2);
+  border:1px solid #c7dde8;border-radius:999px;
+  padding:10px 16px;font-size:14px;font-weight:700;white-space:nowrap;
+  transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.tab-button:hover{background:#d9edf5;color:var(--ha-navy);transform:translateY(-1px)}
+.tab-button--active,.tab-button[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--ha-navy-2),var(--ha-teal));
+  color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(23,107,135,.30);
+}
+.tab-button:focus-visible,.quick-link:focus-visible{
+  outline:3px solid rgba(23,107,135,.5);outline-offset:2px;
+}
+/* Tab pages */
+.tab-panel{animation:tabFade .18s ease}
+@keyframes tabFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tab-panel>.info-section:first-child{margin-top:0}
+.tab-panel>.section-title:first-child{margin-top:6px}
+/* Dashboard project summary + quick-link category cards */
+.project-summary{
+  background:#fff;border:1px solid var(--ha-border);border-radius:var(--ha-radius);
+  box-shadow:var(--ha-shadow);padding:26px 28px;margin:0 0 8px;
+  border-top:5px solid var(--ha-teal);
+}
+.project-summary .section-title{margin-top:0}
+.quick-links{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px;margin-top:18px;
+}
+.quick-link{
+  display:block;text-align:left;background:linear-gradient(180deg,#ffffff,#f2f8fb);
+  color:var(--ha-ink);border:1px solid var(--ha-border);border-radius:12px;
+  padding:17px 18px;box-shadow:0 3px 12px rgba(16,42,67,.06);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.quick-link:hover{
+  background:linear-gradient(180deg,#ffffff,#e9f4f9);color:var(--ha-ink);
+  transform:translateY(-2px);box-shadow:var(--ha-shadow-hover);border-color:#a9cbdc;
+}
+.quick-link strong{display:block;color:var(--ha-navy-2);font-size:16px;margin-bottom:6px}
+.quick-link span{display:block;color:var(--ha-muted);font-size:13.5px;font-weight:500;line-height:1.55}
+/* Protein Features mini stat cards */
+.mini-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;margin:18px 0;
+}
+.mini-stat{
+  background:linear-gradient(180deg,#ffffff,#f2f8fb);
+  border:1px solid var(--ha-border);border-top:4px solid var(--ha-teal);
+  border-radius:12px;padding:17px;box-shadow:0 3px 12px rgba(16,42,67,.06);
+}
+.mini-stat-value{font-size:26px;font-weight:800;color:var(--ha-navy-2);line-height:1.15}
+.mini-stat p{color:var(--ha-muted);font-size:13px;font-weight:600;margin:5px 0 0;line-height:1.45}
+/* Gene detail back buttons */
+.back-button{margin:8px 0 18px}
+#detail-view .gene-details{margin-top:8px}
+/* Tablet (existing 800px breakpoint, extended) */
+@media (max-width:800px){
+  .tab-nav{padding:8px;border-radius:12px;margin-bottom:18px}
+  .tab-button{padding:9px 14px;font-size:13.5px}
+  .project-summary{padding:21px 19px}
+  .quick-links{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+/* Mobile (existing 600px breakpoint, extended): nav scrolls sideways */
+@media (max-width:600px){
+  .tab-nav{top:0;margin-left:-2px;margin-right:-2px}
+  .tab-button{padding:8px 12px;font-size:13px}
+  .project-summary{padding:18px 15px}
+  .quick-links{grid-template-columns:1fr;gap:11px}
+  .quick-link{padding:15px 16px}
+  .mini-stats{grid-template-columns:repeat(2,1fr);gap:11px}
+  .mini-stat-value{font-size:22px}
+}
+/* Very small phones (existing 480px breakpoint, extended) */
+@media (max-width:480px){
+  .tab-button{padding:8px 11px;font-size:12.5px}
+  .mini-stats{grid-template-columns:1fr 1fr}
+  .project-summary .section-title{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tab-panel{animation:none}
+  .tab-button,.quick-link{transition:none}
+  .tab-button:hover,.quick-link:hover{transform:none}
+}

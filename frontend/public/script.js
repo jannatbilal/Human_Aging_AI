@@ -660,8 +660,11 @@ geneSort.addEventListener("change", () => {
         const tabButtons = Array.prototype.slice.call(app.querySelectorAll(".tab-button[data-tab-target]"));
         activateTabImpl = function (name, updateHash, shouldScroll) {
             if (TAB_IDS.indexOf(name) < 0) name = "dashboard";
-            // Tabs stay on top above everything, including gene detail:
-            // choosing a tab leaves gene detail and shows that tab page.
+            // Order (v3): 1) index.html .main-header top box, visible
+            // on all pages above everything (never hidden);
+            // 2) tabs below that header, also in gene detail;
+            // 3) Dashboard platform hero below the tabs.
+            // Choosing a tab leaves gene detail and shows that tab page.
             // The platform hero lives inside the Dashboard panel, so it
             // is visible only on Dashboard and hidden on every other tab.
             const detailViewEl = document.getElementById("detail-view");
@@ -696,16 +699,20 @@ geneSort.addEventListener("change", () => {
                 } else { ensureCharts(); }
             }
             if (shouldScroll) {
-                // Go to where this tab's data starts, below the sticky
-                // tab bar so the heading is not hidden underneath it.
+                // Go to where this tab's data starts. Offset by the
+                // top .main-header height + tab-bar height + 18px so
+                // the heading is not hidden and the order seen is
+                // top header box -> tabs -> this tab's data.
                 const panel = document.getElementById("panel-" + name);
                 const navEl = app.querySelector(".tab-nav");
+                const headerEl = document.querySelector(".main-header");
                 const navHeight = navEl ? navEl.offsetHeight : 0;
+                const headerHeight = headerEl ? headerEl.offsetHeight : 0;
                 let targetTop = 0;
                 if (panel && panel.getBoundingClientRect) {
                     targetTop = panel.getBoundingClientRect().top
                         + (window.scrollY || window.pageYOffset || 0)
-                        - navHeight - 18;
+                        - headerHeight - navHeight - 18;
                 }
                 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 window.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? "auto" : "smooth" });

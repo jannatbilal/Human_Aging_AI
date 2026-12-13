@@ -875,38 +875,62 @@ tbody tr:hover{background:#e9f4f9}
 }
 
 /* ============================================================
-   Tabbed website v2 (2026-12-13) — user design request
-   1) Tabs on top, above everything (sticky category bar first).
-   2) Human Aging AI Platform hero box second, Dashboard only:
-      the hero now lives inside the Dashboard panel in script.js,
-      so it disappears on every other tab automatically.
-   3) Tab switch scrolls to where that tab's data starts
-      (script.js, offset for this sticky bar, reduced-motion safe).
-   The small index.html .main-header is hidden because it repeats
-   the platform title and would sit above the tabs; the full
-   platform box is the Dashboard hero below the tabs.
-   To bring the small header back, delete the .main-header rule.
+   Tabbed website v3 (2026-12-13) — user correction
+   Order on every page:
+   1) Top header box from index.html (.main-header,
+      "Human Aging AI" / "Research and Gene Analysis Platform")
+      — visible on ALL pages, above everything. Do NOT hide it.
+   2) Tabs navigation below the top header. The header is in
+      normal flow at the very top; #app (with the tabs) follows
+      it in index.html, so tabs are naturally below the header.
+      Tabs are sticky (top:10px) so they stay reachable while
+      scrolling, after the header has scrolled away.
+   3) Dashboard "Human Aging AI Platform" hero box below the
+      tabs, ONLY on Dashboard: it lives inside the Dashboard
+      panel in script.js, so it disappears on every other tab
+      and in gene detail, and returns on Dashboard.
+   Tab switch scrolls to where that tab's data starts
+   (script.js offsets by top-header height + tab-bar height
+   + 18px, reduced-motion safe), so the heading is not hidden
+   and the header -> tabs -> data order is seen from the top.
    ============================================================ */
-.main-header{display:none}
+/* Top header box: brought back, visible on all pages */
+.main-header{
+  display:block;
+  background:linear-gradient(135deg,#102a43,#176b87);
+  color:#fff;
+  padding:30px 40px;
+}
+.main-header h1{font-size:30px;margin-bottom:8px;color:#fff}
+.main-header p{color:#d5e8f0;font-size:15px}
 .container{margin-top:14px}
+/* Tabs: second, below the top header; sticky while scrolling */
 .tab-nav{
   position:sticky;top:10px;z-index:100;
   margin:0 0 18px;
 }
-.tab-panel{scroll-margin-top:84px}
+.tab-panel{scroll-margin-top:190px}
 .platform-hero{margin-bottom:22px}
-#detail-view{scroll-margin-top:84px}
+#detail-view{scroll-margin-top:190px}
 @media (max-width:800px){
+  .main-header{padding:26px 28px}
   .container{margin-top:10px}
   .tab-nav{top:8px;margin-bottom:16px}
-  .tab-panel{scroll-margin-top:76px}
+  .tab-panel{scroll-margin-top:176px}
+  #detail-view{scroll-margin-top:176px}
 }
 @media (max-width:600px){
+  .main-header{padding:25px 20px}
+  .main-header h1{font-size:24px}
   .tab-nav{top:6px;margin-bottom:14px}
-  .tab-panel{scroll-margin-top:70px}
+  .tab-panel{scroll-margin-top:164px}
+  #detail-view{scroll-margin-top:164px}
   .platform-hero{margin-bottom:18px}
 }
 @media (max-width:480px){
+  .main-header{padding:22px 18px}
+  .main-header h1{font-size:22px}
   .tab-nav{top:6px}
-  .tab-panel{scroll-margin-top:66px}
+  .tab-panel{scroll-margin-top:156px}
+  #detail-view{scroll-margin-top:156px}
 }

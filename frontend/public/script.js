@@ -114,6 +114,55 @@ window.addEventListener("hashchange", function () {
     // Back/forward or a pasted #tab link: show that tab and go to its data start.
     activateTab(tabFromHash(), false, true);
 });
+// ===== Sticky top header + tabs (v4) =====
+// The top .main-header box (index.html, before #app) and the tab bar
+// (inside #app) are separate elements, so CSS alone cannot know the
+// header's exact height at every screen width. Measure both and expose
+// them as CSS variables: style.css sticks the header at top:0 and the
+// tab bar (line/background exactly as v3, not changed) at
+// top:var(--main-header-height), directly under it,
+// and scroll-margin uses header + tab heights. CSS fallbacks cover
+// the moment before this runs. No index.html/backend change needed.
+let stickySizeObserver = null;
+const stickyObservedEls = (typeof WeakSet !== "undefined") ? new WeakSet() : null;
+function updateStickyHeaderVars() {
+    const headerEl = document.querySelector(".main-header");
+    const navEl = document.querySelector(".tab-nav");
+    const headerHeight = headerEl ? headerEl.offsetHeight : 0;
+    const navHeight = navEl ? navEl.offsetHeight : 0;
+    if (document.documentElement && document.documentElement.style) {
+        if (headerHeight > 0) {
+            document.documentElement.style.setProperty("--main-header-height", headerHeight + "px");
+        }
+        if (navHeight > 0) {
+            document.documentElement.style.setProperty("--tab-nav-height", navHeight + "px");
+        }
+    }
+    return { headerHeight: headerHeight, navHeight: navHeight };
+}
+function watchStickyHeaderSize() {
+    updateStickyHeaderVars();
+    if (typeof ResizeObserver === "undefined") return;
+    if (!stickySizeObserver) {
+        stickySizeObserver = new ResizeObserver(function () { updateStickyHeaderVars(); });
+    }
+    [document.querySelector(".main-header"), document.querySelector(".tab-nav")].forEach(function (el) {
+        if (el && stickyObservedEls && !stickyObservedEls.has(el)) {
+            stickyObservedEls.add(el);
+            stickySizeObserver.observe(el);
+        }
+    });
+}
+window.addEventListener("resize", updateStickyHeaderVars, { passive: true });
+window.addEventListener("orientationchange", updateStickyHeaderVars, { passive: true });
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(updateStickyHeaderVars);
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", watchStickyHeaderSize);
+} else {
+    watchStickyHeaderSize();
+}
 function proteinFeaturesSectionHtml() {
     return '<section class="info-section" id="protein-features-content">'
     + '<h2 class="section-title">Protein Features &mdash; AAC / DPC / k-mer</h2>'
@@ -656,13 +705,19 @@ geneSort.addEventListener("change", () => {
     displayGenes(searchInput.value.trim());
 });
 
+        // Tab bar now exists in the DOM: measure header + tab heights
+        // so the sticky tab bar sits exactly under the sticky
+        // top header box (v4), and keep watching for size changes.
+        watchStickyHeaderSize();
+
         // ===== Tab activation (hash routing, aria, charts) =====
         const tabButtons = Array.prototype.slice.call(app.querySelectorAll(".tab-button[data-tab-target]"));
         activateTabImpl = function (name, updateHash, shouldScroll) {
             if (TAB_IDS.indexOf(name) < 0) name = "dashboard";
-            // Order (v3): 1) index.html .main-header top box, visible
-            // on all pages above everything (never hidden);
-            // 2) tabs below that header, also in gene detail;
+            // Order (v4): 1) index.html .main-header top box, visible
+            // on all pages above everything (never hidden) and sticky
+            // at the top while scrolling; 2) tab bar below that
+            // header, sticky directly under it, also in gene detail;
             // 3) Dashboard platform hero below the tabs.
             // Choosing a tab leaves gene detail and shows that tab page.
             // The platform hero lives inside the Dashboard panel, so it
@@ -700,14 +755,15 @@ geneSort.addEventListener("change", () => {
             }
             if (shouldScroll) {
                 // Go to where this tab's data starts. Offset by the
-                // top .main-header height + tab-bar height + 18px so
-                // the heading is not hidden and the order seen is
-                // top header box -> tabs -> this tab's data.
+                // sticky top .main-header height + sticky tab-bar
+                // height + 18px so the heading is not hidden under
+                // them and the order seen is top header box -> tabs
+                // -> this tab's data. Re-measure first in case the
+                // window was resized / rotated since the last update.
                 const panel = document.getElementById("panel-" + name);
-                const navEl = app.querySelector(".tab-nav");
-                const headerEl = document.querySelector(".main-header");
-                const navHeight = navEl ? navEl.offsetHeight : 0;
-                const headerHeight = headerEl ? headerEl.offsetHeight : 0;
+                const stickySizes = updateStickyHeaderVars();
+                const navHeight = stickySizes.navHeight;
+                const headerHeight = stickySizes.headerHeight;
                 let targetTop = 0;
                 if (panel && panel.getBoundingClientRect) {
                     targetTop = panel.getBoundingClientRect().top

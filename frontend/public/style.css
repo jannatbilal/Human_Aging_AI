@@ -934,3 +934,73 @@ tbody tr:hover{background:#e9f4f9}
   .tab-panel{scroll-margin-top:156px}
   #detail-view{scroll-margin-top:156px}
 }
+
+/* ============================================================
+   Tabbed website v4 (2026-12-13) — user request + correction
+   ONLY change: when scrolling down, BOTH the first upper box
+   (.main-header) AND the tabs below it stay showing above.
+   Header sticks at top:0, tab bar sticks directly under it
+   at top:var(--main-header-height). script.js measures the
+   real header/tab heights (separate elements: header in
+   index.html before #app, tabs inside #app) and sets
+   --main-header-height / --tab-nav-height on <html>, updating
+   on resize/rotation/ResizeObserver. Values below are only
+   fallbacks before/without that measurement.
+   USER CORRECTION: the blue line/bar behind the tabs was
+   cancelled — do NOT change the tab bar line/background.
+   Tab bar background, border, radius, padding and tab button
+   colours below are therefore NOT restyled: they remain
+   exactly as v3. Only its sticky top offset changes.
+   Header padding/title are a little more compact than v3 so
+   the always-visible header + tabs do not take too much
+   screen, especially on mobile. Order unchanged:
+   top header box -> tabs -> Dashboard platform box
+   (Dashboard only). Content scrolls underneath both.
+   ============================================================ */
+:root{
+  --main-header-height:92px;
+  --tab-nav-height:64px;
+}
+html{
+  scroll-padding-top:calc(var(--main-header-height) + var(--tab-nav-height) + 18px);
+}
+/* First upper box: sticky at the very top while scrolling */
+.main-header{
+  position:sticky;top:0;z-index:200;
+  display:block;
+  background:linear-gradient(135deg,#102a43,#176b87);
+  color:#fff;
+  padding:16px 40px;
+  box-shadow:0 4px 14px rgba(16,42,67,.22);
+}
+.main-header h1{font-size:27px;line-height:1.15;margin-bottom:4px;color:#fff}
+.main-header p{color:#d5e8f0;font-size:14px;line-height:1.4}
+/* Tabs: sticky directly under the top header while scrolling.
+   Line/background/buttons exactly as v3 — only top offset here. */
+.tab-nav{
+  position:sticky;top:var(--main-header-height);z-index:190;
+}
+.tab-panel,#detail-view{
+  scroll-margin-top:calc(var(--main-header-height) + var(--tab-nav-height) + 18px);
+}
+@media (max-width:800px){
+  :root{--main-header-height:86px;--tab-nav-height:60px}
+  .main-header{padding:14px 28px}
+  .main-header h1{font-size:24px}
+  .main-header p{font-size:13.5px}
+  .tab-nav{top:var(--main-header-height)}
+}
+@media (max-width:600px){
+  :root{--main-header-height:80px;--tab-nav-height:56px}
+  .main-header{padding:12px 20px}
+  .main-header h1{font-size:21px}
+  .main-header p{font-size:12.5px}
+  .tab-nav{top:var(--main-header-height)}
+}
+@media (max-width:480px){
+  :root{--main-header-height:76px;--tab-nav-height:54px}
+  .main-header{padding:10px 16px}
+  .main-header h1{font-size:19px}
+  .main-header p{font-size:12px;line-height:1.35}
+  .tab-nav{top:var(--main-header-height)}
+}

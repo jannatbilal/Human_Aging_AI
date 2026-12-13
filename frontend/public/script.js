@@ -107,11 +107,12 @@ function tabFromHash() {
     if (h === "gene-ranking") return "genes";
     return TAB_IDS.indexOf(h) >= 0 ? h : "dashboard";
 }
-function activateTab(name, updateHash) {
-    if (activateTabImpl) activateTabImpl(name, updateHash);
+function activateTab(name, updateHash, shouldScroll) {
+    if (activateTabImpl) activateTabImpl(name, updateHash, shouldScroll);
 }
 window.addEventListener("hashchange", function () {
-    activateTab(tabFromHash(), false);
+    // Back/forward or a pasted #tab link: show that tab and go to its data start.
+    activateTab(tabFromHash(), false, true);
 });
 function proteinFeaturesSectionHtml() {
     return '<section class="info-section" id="protein-features-content">'
@@ -176,13 +177,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         // Display statistics and gene ranking table
-        app.innerHTML = `<div id="main-view">
-            <header class="dashboard-header">
-                <h1>Human Aging AI Platform</h1>
-                <p class="dashboard-subtitle">Aging genes &rarr; proteins &rarr; prioritized anti-aging compounds, with proof. Research prioritization only — not a claim that a compound reverses aging or is clinically effective.</p>
-                <p class="dashboard-framework">An explainable machine learning framework for predicting age from gene expression and prioritizing aging-related compounds.</p>
-                <span class="dashboard-note">New compounds are shown as under review, not approved.</span>
-            </header>
+        app.innerHTML = `
             <nav class="tab-nav" aria-label="Project sections">
                 <div class="tab-nav-inner" role="tablist" aria-label="Human Aging AI sections">
                     <button type="button" class="tab-button" role="tab" id="tab-dashboard" data-tab-target="dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button>
@@ -194,7 +189,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <button type="button" class="tab-button" role="tab" id="tab-limitations" data-tab-target="limitations" aria-controls="panel-limitations" aria-selected="false" tabindex="-1">Limitations</button>
                 </div>
             </nav>
+            <div id="main-view">
             <section class="tab-panel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+            <header class="dashboard-header platform-hero" id="platform-hero">
+                <h1>Human Aging AI Platform</h1>
+                <p class="dashboard-subtitle">Aging genes &rarr; proteins &rarr; prioritized anti-aging compounds, with proof. Research prioritization only — not a claim that a compound reverses aging or is clinically effective.</p>
+                <p class="dashboard-framework">An explainable machine learning framework for predicting age from gene expression and prioritizing aging-related compounds.</p>
+                <span class="dashboard-note">New compounds are shown as under review, not approved.</span>
+            </header>
             <div class="project-summary">
                 <h2 class="section-title">Project Summary</h2>
                 <p class="section-lead">This platform helps aging researchers decide what to investigate first: AI finds important aging-related genes, maps them to protein targets, finds compounds that interact with those targets, and prioritizes them with proof. It does not directly create an anti-aging drug. Choose a section above &mdash; like categories on a shopping website &mdash; or use a quick link below.</p>
@@ -656,8 +658,19 @@ geneSort.addEventListener("change", () => {
 
         // ===== Tab activation (hash routing, aria, charts) =====
         const tabButtons = Array.prototype.slice.call(app.querySelectorAll(".tab-button[data-tab-target]"));
-        activateTabImpl = function (name, updateHash) {
+        activateTabImpl = function (name, updateHash, shouldScroll) {
             if (TAB_IDS.indexOf(name) < 0) name = "dashboard";
+            // Tabs stay on top above everything, including gene detail:
+            // choosing a tab leaves gene detail and shows that tab page.
+            // The platform hero lives inside the Dashboard panel, so it
+            // is visible only on Dashboard and hidden on every other tab.
+            const detailViewEl = document.getElementById("detail-view");
+            const mainViewEl = document.getElementById("main-view");
+            if (detailViewEl && !detailViewEl.hidden) {
+                detailViewEl.hidden = true;
+                detailViewEl.innerHTML = "";
+            }
+            if (mainViewEl) mainViewEl.hidden = false;
             TAB_IDS.forEach(function (id) {
                 const panel = document.getElementById("panel-" + id);
                 if (panel) panel.hidden = (id !== name);
@@ -682,12 +695,25 @@ geneSort.addEventListener("change", () => {
                     window.requestAnimationFrame(function () { ensureCharts(); });
                 } else { ensureCharts(); }
             }
-            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+            if (shouldScroll) {
+                // Go to where this tab's data starts, below the sticky
+                // tab bar so the heading is not hidden underneath it.
+                const panel = document.getElementById("panel-" + name);
+                const navEl = app.querySelector(".tab-nav");
+                const navHeight = navEl ? navEl.offsetHeight : 0;
+                let targetTop = 0;
+                if (panel && panel.getBoundingClientRect) {
+                    targetTop = panel.getBoundingClientRect().top
+                        + (window.scrollY || window.pageYOffset || 0)
+                        - navHeight - 18;
+                }
+                const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? "auto" : "smooth" });
+            }
         };
         app.querySelectorAll("[data-tab-target]").forEach(function (el) {
             el.addEventListener("click", function () {
-                activateTab(el.getAttribute("data-tab-target"), true);
+                activateTab(el.getAttribute("data-tab-target"), true, true);
             });
         });
         // Arrow-key navigation between tabs (accessibility)
@@ -704,12 +730,14 @@ geneSort.addEventListener("change", () => {
                 if (next) {
                     event.preventDefault();
                     next.focus();
-                    activateTab(next.getAttribute("data-tab-target"), true);
+                    activateTab(next.getAttribute("data-tab-target"), true, true);
                 }
             });
         }
-        // Open the tab named in the URL hash (or Dashboard by default)
-        activateTab(tabFromHash(), false);
+        // First open: Dashboard automatically when there is no hash.
+        // An explicit shared link such as #genes is respected.
+        // No scroll jump on first load.
+        activateTab(tabFromHash(), false, false);
     } catch (error) {
         console.error("Dashboard error:", error);
 
@@ -743,7 +771,7 @@ app.addEventListener("click", async (event) => {
             detailView.innerHTML = "";
             mainView.hidden = false;
         }
-        activateTab("genes", true);
+        activateTab("genes", true, true);
     }
     function attachBackButtons() {
         app.querySelectorAll(".js-back-to-genes").forEach(function (btn) {

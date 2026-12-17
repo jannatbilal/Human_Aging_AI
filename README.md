@@ -1,159 +1,173 @@
+
 # Human Aging AI
 
-Aging Gene and Compound Prioritization Platform
+## An explainable machine learning framework for predicting age from gene expression and prioritizing aging-related compounds
 
-## What is this project?
+**Live website:** https://anti-aging-gene-research.netlify.app/
 
-This project finds genes that change with age in human blood, maps them to proteins, and prioritizes compounds that may act on those proteins — with lifespan / healthspan evidence where it exists.
+Aging genes → proteins → prioritized anti-aging compounds, with proof.
+Research prioritization only — not a claim that a compound reverses aging, is
+safe, or is clinically effective. Not a clinical age test.
 
-It is research prioritization only. It does **not** claim that any compound reverses aging, is safe, or is clinically effective.
+## Who this is for
 
-## Main objective — anti-aging, not genes alone
+Researchers and scientists studying aging. There are thousands of genes and
+compounds, and checking all of them manually takes a lot of time. This
+platform uses AI to narrow them down to a smaller list of promising
+candidates worth investigating first. It does not directly create an
+anti-aging drug; it helps researchers decide what to investigate first.
 
-1. **Aging genes** — from human blood data, find genes that go up or down with age.
-2. **Proteins** — map each gene to its protein (RefSeq / UniProt).
-3. **Compounds** — find compounds that act on that protein, with proof (PMID, DOI, or ChEMBL assay ID).
-4. **Prioritization** — rank compounds by evidence type first, then by lifespan / healthspan evidence, then by potency.
-5. **Website** — show Gene → Protein → Compound on the website, with the source link and its limitation, and with its review status.
+## What the software does
 
-## Gene analysis — summary
+1. **Find important aging-related genes** from blood gene-expression data.
+2. **Find possible targets** — genes/proteins worth studying, with SHAP explainability and protein sequence features.
+3. **Find possible compounds** that interact with those targets, with source proof (PMID, DOI, ChEMBL assay ID).
+4. **Prioritize them** with one transparent combined score and an explainable reason per record.
 
-- Dataset: GEO series GSE58137, GPL10558, human blood
-- 21,394 probes × 106 samples, ages 18–62, age mean 42.98, SD 12.70
-- 100 unique candidate genes
+## Gene analysis
+
+- GEO GSE58137, GPL10558, human whole blood; 21,394 probes × 106 samples
+- Ages 18.2–62.5, mean age 42.98; 100 candidate genes
 - 2 statistically significant after adjustment, 98 exploratory
 - 54 increase with age, 46 decrease with age
-- Rank 1: COL9A2 (rho 0.4896, adj p 0.00215)
-- Rank 2: CD8B (rho -0.4360, adj p 0.03196)
-- Rank 3: FGFRL1 (rho 0.4180, adj p 0.05893, exploratory)
+- Rank 1 COL9A2 (rho 0.4896, adj p 0.00215); rank 2 CD8B (rho -0.4360, adj p 0.03196)
 
-Full details are in the project summary PDF (2026-12-04).
+## Age-prediction AI model
 
-## Compound work — status at 2026-12-04
+Datasets: GSE58137 n=106 and GSE33828 Rotterdam n=880, both whole blood
+GPL10558; combined v3 n=986, 12,265 common genes. Models compared: Elastic
+Net and Lasso (main), Random Forest, XGBoost, KNN, SVR and an ensemble, with
+SHAP, PCA, harmonisation and leave-one-cohort-out validation. No deep
+learning at this sample size.
 
-- Scope: 100 genes, minus 5 genes already on the website (G3BP1, EZH2, JAK1, TDP1, PTPN22) = **95 genes**
-- V3 (2026-12-04): all 95 genes searched individually, no gene skipped
-  - **41 genes have a compound, 54 have no evidence** in the checked sources
-  - 119 compound rows, all `pending`
-  - 81 verified from source, 38 source-claim unverified
-  - 85 named rows were inserted into the local database, 34 unnamed ChEMBL-ID rows were skipped until a real name is resolved — no name was invented
+| Test                                           | Model                       |  MAE (years) |         R² |             r |
+| ---------------------------------------------- | --------------------------- | -----------: | ----------: | ------------: |
+| Inside GSE58137, v2 leak-free CV, n=106        | Elastic Net                 | 9.76 ± 1.55 |       0.119 |         0.434 |
+| External: train 106, test 880 Rotterdam        | Elastic Net                 |        16.78 |       -4.33 |         0.259 |
+| Leave-one-cohort-out v3: train 106 → test 880 | Lasso (best this direction) |        12.63 |       -2.50 |         0.242 |
+| Pooled CV v3, both cohorts in train/test       | SVR / Elastic Net           |  6.21 / 6.66 | 0.30 / 0.13 | 0.583 / 0.372 |
 
-Sources used: DrugAge, PubMed, ChEMBL and BindingDB for target / assay / activity, PubChem for chemical identity only, KEGG for pathway / context.
+Pooled CV is easier and is **not** external performance. Candidate-gene
+MAE 8.02 is leakage-flagged. Top pooled SHAP genes: CD248, LRRN3, VAMP5.
 
-Evidence categories, in ranking order:
-Direct binding > Functional inhibition / activation > Screening / chemical proteomics > Computational prediction > Indirect association > Uncertain / manual review
+## Related Work
 
-Do not upgrade a category. Docking is computational only. Pathway or expression change is indirect only, not direct binding.
+Horvath (2013) DOI 10.1186/gb-2013-14-10-r115; Hannum et al. (2013)
+10.1016/j.molcel.2012.10.016; Peters et al. (2015) 10.1038/ncomms9570;
+Fleischer et al. (2018) 10.1186/s13059-018-1599-6; Holzscheck et al. (2021)
+10.1038/s41514-021-00068-5; Dørum et al. (2024) 10.1016/j.fsigen.2023.102976;
+Duran & Tsurumi (2025) 10.1007/s10522-025-10216-z; Urban et al. (2023)
+10.18632/aging.204788. Main lesson: age clocks often fail on new cohorts, so
+honest external testing matters more than a flattering internal score.
 
-Examples of aging evidence found:
-- IFRD1 / Oridonin — yeast +48.9% / mice +21.6% lifespan
-- PPM1A / Sanguinarine — C. elegans +25% lifespan
-- PTPRC / Oleanolic acid — DrugAge lifespan, C. elegans
-- DRD3 / Haloperidol — PubMed lifespan
+## Protein sequence features (AAC / DPC / k-mer)
 
-## Review status — what the website shows
+Verified reviewed UniProt sequences for **89/100** candidate genes (11
+missing, left blank). Features: AAC 20, DPC 400, reduced-alphabet 3-mer 125,
+physicochemical 10 (555 total). Only 3/420 AAC/DPC features survived FDR,
+all asparagine-related and higher in decreasing-with-age genes. Predicting
+age-association direction from protein features: best ROC-AUC about **0.70**,
+accuracy about 0.62–0.64 vs 0.528 majority baseline. PSSM was not computed
+or faked; it needs evolutionary BLAST profiles and is future work.
 
-- **Approved** — manually approved, with matching approved research evidence
-- **Scientific evidence — under review** — compound found with a source (PMID / DOI / ChEMBL), verified from source, still pending manual approval
-- **Uncertain — needs manual review** — compound found, but the source claim is unverified, still pending manual approval
-- **No compound research is currently available** — no compound with evidence was found for that gene in the checked sources
+## Compound chemical AI (RDKit QSAR)
 
-New records are always `pending`. Nothing is auto-approved.
+85 named gene–compound rows; **57/85** had verified SMILES (19 not small
+molecules, 9 unverified/ambiguous, left blank). Morgan fingerprints
+(1,024 bits) + 18 RDKit descriptors were trained on 774 DrugAge compounds
+labelled by median lifespan change > +5% in model organisms. Best model,
+Random Forest on fingerprints: accuracy 0.603, ROC-AUC **0.624** random
+split and **0.561** scaffold split vs 0.50 guessing. A high AI chemical
+score means chemical similarity to model-organism lifespan-extending
+compounds — not human efficacy or safety.
 
-The website evidence score (max 60) measures completeness of the evidence metadata only — source 15, notes 15, relationship 10, evidence type 20. It does **not** measure scientific quality, efficacy, safety, or anti-aging benefit.
+## Compound evidence
 
-## Website — what you see
+95 genes searched individually; 41 genes had at least one compound record
+and 54 had no evidence in checked sources. Evidence order: Direct binding >
+Functional > Screening > Computational > Indirect. Every record needs a
+verifiable source or the field stays blank; identifiers are never invented.
+All compound records remain pending / under review.
 
-### Dashboard
-- 5 statistics cards: total genes, significant, exploratory, increasing with age, decreasing with age
-- 2 charts side by side:
-  - Gene Correlation Distribution — histogram of Spearman correlation across 100 genes
-  - Top 10 Genes by Age Association — horizontal bars, green = increasing with age, red = decreasing
-- Gene Ranking table with search, filter by increasing / decreasing, and sort by correlation or p-value. Click a gene to open its details.
+## Final combined prioritization score
 
-### Gene details page
-- Aging analysis: correlation, adjusted p-value, and a note that association does not prove causation
-- Protein Information: Original RefSeq accession, UniProt accession (link opens the UniProt website page), protein name
-  - Sequence length and Relationship are shown only when they are present in the database. If they are missing, the line is hidden instead of showing "Not available".
-  - 146 of 203 proteins have a sequence length and relationship; 57 do not, including IFRD1.
-- Prioritized Compounds: compound name, relationship, evidence type, review status badge, evidence notes, PubMed / DOI links where available, and the disclaimer: "Relationships under review are preliminary research records. They do not establish validated protein targets, clinical effectiveness, or anti-aging benefits."
+`Total /100 = Gene importance 20 + Evidence strength 35 + Lifespan/aging evidence 20 + AI chemical score 10 + Proof completeness 10 + Protein features 5`
 
-## Project structure
+Evidence dominates AI chemistry: Direct binding (35) vs Computational
+prediction (10) is a 25-point gap, larger than the whole AI component, so a
+computational-only compound cannot outrank direct-binding proof on chemistry
+alone. 85 named rows were scored with an explainable reason each.
 
-```
-Human_Aging_AI/
-├── analysis/          # Gene analysis, compound evidence files (Step 3 / Step 4)
-├── backend/           # FastAPI backend, SQLite database
-│   ├── backend/       # main.py, prioritization.py, gene_compound_manager.py, compound_routes.py, ...
-│   └── database/      # aging_platform.db (local only, not pushed to GitHub)
-├── frontend/          # Node.js / Express frontend
-│   ├── server.js      # Serves public/, proxies /api/* to the backend
-│   └── public/        # index.html, script.js, style.css
-├── legacy_mongodb/    # Legacy data, not used by the website — do not delete without a backup
-└── README.md          # This file
-```
+Top records include IFRD1/Oridonin (82.38/100),
+DRD3/haloperidol, PPM1A/sanguinarine and PTPRC/oleanolic acid — all pending,
+with model-organism lifespan evidence and important safety/selectivity
+questions outside this score. KCMF1/Plantainoside D has a high AI chemical
+score (0.779) but computational-only evidence, so it ranks
+83rd at 42.16/100, below every
+direct-binding record. Full ranking and per-gene summary are in the
+`final_prioritization/` outputs.
+
+## Website
+
+Sections: Gene Ranking dashboard and search, Final Prioritization top-20,
+Age Prediction, Related Work, Limitations. Clicking a gene shows protein
+information, AAC/DPC summary, backend compound records, compound AI scores
+and the final priority score where data exist. Frontend is static on
+Netlify with `/api/*` proxied to a FastAPI backend on PythonAnywhere;
+final-prioritization data are embedded statically, so no backend change was
+needed for step 5.
 
 ## How to run locally
 
-You need Python and Node.js installed.
-
-### 1. Backend — FastAPI, port 8000
+Backend (leave running):
 
 ```powershell
 cd J:\Human_Aging_AI\backend
-py -m uvicorn backend.main:app --reload
+py -m uvicorn main:app --reload
 ```
 
-Backend API: http://127.0.0.1:8000
-API docs: http://127.0.0.1:8000/docs
-
-### 2. Frontend — Express, port 5000
-
-Open a second terminal:
+Frontend (second PowerShell window):
 
 ```powershell
 cd J:\Human_Aging_AI\frontend
 node server.js
 ```
 
-Website: http://localhost:5000
+Open http://localhost:5000
 
-The frontend proxies `/api/*` to the backend at `http://127.0.0.1:8000` (or the `API_URL` environment variable).
+## Project structure
 
-## How to add new compounds (safe, pending-only)
+```
+Human_Aging_AI/
+├── analysis/              # Gene analysis and compound evidence
+├── age_prediction/        # Age models v1, v2, v3/
+├── protein_features/      # AAC/DPC/k-mer features and classifier
+├── compound_ai/           # RDKit fingerprints/descriptors, QSAR scores
+├── final_prioritization/  # Combined score ranking, website files, reports
+├── backend/               # FastAPI backend, SQLite database
+├── frontend/              # Node frontend; public/ = index.html, script.js, style.css
+├── legacy_mongodb/        # Legacy; do not delete without checking use
+├── netlify.toml
+└── README.md
+```
 
-1. Back up the database first:
-   ```powershell
-   copy backend\database\aging_platform.db backend\database\aging_platform.db.bak
-   ```
-2. Prepare a CSV with one row per gene-compound link, all `review_status=pending`, with gene, compound name, evidence category, PMID / DOI / source URL, limitations, and proof level. Never invent a PMID, DOI, or compound name.
-3. Run the import script in dry-run mode first, check the counts, then run it with `--force`. The script is duplicate-safe, transactional, inserts only as pending, never updates an existing row, and never creates a gene.
-4. Restart the backend and frontend, and check the gene on the website.
+## Limitations — what this does not prove
 
-## Files not on GitHub
+- Small, unbalanced age data (106 vs 880); absolute age does not generalise
+  yet (best leave-one-cohort-out MAE 12.63, worse than guessing the other
+  cohort mean). More cohorts, covariate adjustment (sex, cell composition,
+  smoking, batch) and a separate calibration cohort are future work.
+- Pooled age results must never be quoted as external performance.
+- Protein and compound AI signals are modest (ROC-AUC about 0.70 and
+  0.624/0.561); missing sequences/SMILES are left blank, not invented.
+- Final-score weights are transparent but chosen by us; safety, toxicity,
+  dose and selectivity are not scored.
+- Compounds are pending research prioritization, not approved treatments,
+  clinical proof, or evidence that aging can be reversed.
 
-Some files are on your computer only, and are hidden from GitHub with `.gitignore`:
-- `original_command.txt` — internal note
-- `backend/database/*.db` and `*.bak` — local database and backups
-- `frontend/node_modules/` — installed packages, not your code
-- `.env` — secrets
+## Future work
 
-`.gitignore` only stops future pushes. If a file is already on GitHub, untrack it once with `git rm --cached <file>`, then commit and push.
-
-## Team
-
-- Person 1: Aging dataset → AI model → important / candidate genes
-- Person 2: Gene → Protein / Target → Compounds → Compound prioritization
-- Person 3: Website, connecting the real outputs from Person 1 and Person 2
-
-Final integration: Person 1 output → Person 2 → Person 3 website.
-
-## Known limits
-
-- Exhaustive Step 4 ChEMBL extraction (7,536 records) was not fully parsed in V3.
-- Per-gene DrugAge scan was not done as a full structured scan (the local DrugAge file has no gene column).
-- 26 protein sequence / isoform checks remain.
-- 57 proteins in the database have no sequence length / relationship recorded — the website hides those two lines when they are missing.
-- 34 unnamed ChEMBL rows cannot be inserted until a real compound name is resolved.
-- Step 5 website upload remains not ready until mapping and evidence review are complete.
-- GitHub Pages cannot run this website — the FastAPI backend needs to run locally. Preview at http://localhost:5000 only.
+PSSM/evolutionary protein profiles for top proteins; more age cohorts with
+covariate adjustment and independent calibration; manual review of pending
+compound records, renamed protein mappings and unnamed ChEMBL rows; safety/
+toxicity filtering before any laboratory follow-up.

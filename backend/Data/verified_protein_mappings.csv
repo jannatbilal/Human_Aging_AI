@@ -1,0 +1,68 @@
+refseq_accession,gene_symbol,uniprot_accession,uniprot_gene_names,protein_name,entry_type,verification
+NP_000787.2,DRD3,P35462,DRD3,Dopamine receptor D3,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_000787.2,DRD3,A8K8E4,,Dopamine receptor D3,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_000787.2,DRD3,X5D2G4,DRD3,Dopamine receptor D3,UniProtKB unreviewed (TrEMBL),gene_symbol_match
+NP_001007246.1,IFRD1,O00458,IFRD1,Interferon-related developmental regulator 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_001012302.2,ANO9,A1A5B4,ANO9; PIG5; TMEM16J; TP53I5,Anoctamin-9,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_001014999.1,GIYD1,Q9BQ83,GIYD1; GIYD2; SLX1; SLX1A; SLX1B,Structure-specific endonuclease subunit SLX1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_001073272.1,GAA,P10253,GAA,Lysosomal alpha-glucosidase,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_001243.1,CD70,P32970,CD27L; CD27LG; CD70; TNFSF7,CD70 antigen,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_001843.1,COL9A2,Q14055,COL9A2,Collagen alpha-2(IX) chain,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_001924.2,DLST,P36957,DLST; DLTS,"Dihydrolipoyllysine-residue succinyltransferase component of 2-oxoglutarate dehydrogenase complex, mitochondrial",UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_002218.2,JAK1,P23458,JAK1; JAK1A; JAK1B,Tyrosine-protein kinase JAK1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_002296.1,LGALS1,P09382,LGALS1,Galectin-1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_002296.1,LGALS1,A0A384MR27,,Galectin,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_002893.1,RCN2,Q14257,ERC55; RCN2,Reticulocalbin-2,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_003127.1,SRP54,P61011,SRP54,Signal recognition particle subunit SRP54,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_003160.2,SUPT5H,O00267,SPT5; SPT5H; SUPT5H,Transcription elongation factor SPT5,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_004922.1,CD8B,P10966,CD8B; CD8B1,T-cell surface glycoprotein CD8 beta chain,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_006128.1,CD7,P09564,CD7,T-cell antigen CD7,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_006128.1,CD7,Q29VG3,CD7,T-cell antigen CD7,UniProtKB unreviewed (TrEMBL),gene_symbol_match
+NP_006207.1,SERPINE2,P07093,PI7; PN1; SERPINE2,Glia-derived nexin,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_006614.2,PHGDH,O43175,PGDH3; PHGDH,D-3-phosphoglycerate dehydrogenase,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_006711.3,ABLIM1,O14639,ABLIM; ABLIM1; KIAA0059; LIMAB1,Actin-binding LIM protein 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_006711.3,ABLIM1,B3KSG3,,,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_036601.2,PRPF6,O94906,C20orf14; PRPF6,Pre-mRNA-processing factor 6,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_037378.1,CLCF1,Q9UBD9,BSF3; CLC; CLCF1; NNT1,Cardiotrophin-like cytokine factor 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_054879.3,MKRN2,Q9H000,MKRN2; RNF62,E3 ubiquitin-protein ligase makorin-2,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_055156.1,MTCH1,Q9NZJ7,MTCH1; PSAP,Mitochondrial carrier homolog 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_055209.2,GHITM,Q9H3K2,DERP2; GHITM; MICS1; TMBIM5,Growth hormone-inducible transmembrane protein,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_055211.2,VPS41,P49754,VPS41,Vacuolar protein sorting-associated protein 41 homolog,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_055771.4,CEP164,Q9UPV0,CEP164; KIAA1052; NPHP15,Centrosomal protein of 164 kDa,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_055940.3,CIC,Q96RK0,CIC; KIAA0306,Protein capicua homolog,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_060789.2,TDP1,Q9NUW8,TDP1,Tyrosyl-DNA phosphodiesterase 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_060789.2,TDP1,B3KN41,,,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_061063.2,SLC16A10,Q8TF71,MCT10; SLC16A10; TAT1,Monocarboxylate transporter 10,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_061134.1,BATF3,Q9NR55,BATF3; SNFT,Basic leucine zipper transcriptional factor ATF-like 3,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_061165.1,ERBB2IP,Q96RT1,ERBB2IP; ERBIN; KIAA1225; LAP2,Erbin,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_061188.1,TSGA14,Q9BYV8,CEP41; TSGA14,Centrosomal protein of 41 kDa,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_061869.2,TNRC6C,Q9HCJ0,KIAA1582; TNRC6C,Trinucleotide repeat-containing gene 6C protein,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_064507.3,KCMF1,Q9P0J7,FIGC; KCMF1; ZZZ1,E3 ubiquitin-protein ligase KCMF1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_065137.1,CD248,Q9HCU0,CD164L1; CD248; TEM1,Endosialin,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_065154.2,ADCK1,Q86TW2,ADCK1,AarF domain-containing protein kinase 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_065699.1,TWSG1,Q9GZX9,TSG; TWSG1,Twisted gastrulation protein homolog 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_065768.2,SHROOM4,Q9ULL8,KIAA1202; SHAP; SHROOM4,Protein Shroom4,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_068742.2,FGFRL1,Q8N441,FGFR5; FGFRL1; FHFR,Fibroblast growth factor receptor-like 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_071903.2,LMBR1,Q8WVP7,C7orf2; DIF14; LMBR1,Limb region 1 protein homolog,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_073618.3,RNF38,Q9H0F5,RNF38,E3 ubiquitin-protein ligase RNF38,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_076976.1,ZFYVE21,Q9BQ24,ZFYVE21,Zinc finger FYVE domain-containing protein 21,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_115514.2,KBTBD7,Q8WVZ9,KBTBD7,Kelch repeat and BTB domain-containing protein 7,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_115825.1,CC2D1B,Q5T0F9,CC2D1B; KIAA1836; LGD1,Coiled-coil and C2 domain-containing protein 1B,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_296375.1,CCDC120,Q96HB5,CCDC120,Coiled-coil domain-containing protein 120,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_659508.1,CISH,Q9NSE2,CISH; G18,Cytokine-inducible SH2-containing protein,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_689426.1,ZMAT3,Q9HA38,PAG608; WIG1; ZMAT3,Zinc finger matrin-type protein 3,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_694543.1,EZH2,Q15910,EZH2; KMT6,Histone-lysine N-methyltransferase EZH2,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_751915.1,IL15,P40933,IL15,Interleukin-15,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_892120.2,UBXN11,Q5T124,SOC; UBXD5; UBXN11,UBX domain-containing protein 11,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_938405.1,G3BP1,Q13283,G3BP; G3BP1,Ras GTPase-activating protein-binding protein 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_938405.1,G3BP1,Q5U0Q1,DKFZp686L1159; G3BP,Ras GTPase-activating protein-binding protein 1,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_938405.1,G3BP1,Q6ZP53,,,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_954659.1,MATR3,P43243,KIAA0723; MATR3,Matrin-3,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_954659.1,MATR3,A0A0R4J2E8,MATR3,Matrin-3,UniProtKB unreviewed (TrEMBL),gene_symbol_match
+NP_958845.1,TCEA1,P23193,GTF2S; TCEA1; TFIIS,Transcription elongation factor A protein 1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_958845.1,TCEA1,B7Z4W0,,Transcription elongation factor,UniProtKB unreviewed (TrEMBL),gene_symbol_mismatch
+NP_976240.1,CAPRIN1,Q14444,CAPRIN1; GPIAP1; GPIP137; M11S1; RNG105,Caprin-1,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_998755.1,TRIM13,O60858,LEU5; RFP2; RNF77; TRIM13,E3 ubiquitin-protein ligase TRIM13,UniProtKB reviewed (Swiss-Prot),gene_symbol_match
+NP_002829.2,	PTPRC,	P08575,	PTPRC,Receptor-type tyrosine-protein phosphatase C,UniProtKB reviewed (Swiss-Prot),manual_verified
+NP_001073918.1,DNA2,	P51530,	DNA2,DNA replication ATP-dependent helicase/nuclease DNA2,UniProtKB reviewed (Swiss-Prot),	manual_verified
+	NP_000061.1,CAPN3,	P20807,	CAPN3,	Calpain-3,	UniProtKB reviewed (Swiss-Prot),manual_gene_symbol_match

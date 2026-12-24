@@ -1,0 +1,565 @@
+model,gene,times_in_top20,n_folds,mean_importance
+Elastic Net — all genes (leak-free),BAG1,20,25,1.2386321419088897
+Elastic Net — all genes (leak-free),CD248,19,25,1.080206353077226
+Elastic Net — all genes (leak-free),FCGBP,17,25,0.9973927719209827
+Elastic Net — all genes (leak-free),COL9A2,13,25,0.7702039694709272
+Elastic Net — all genes (leak-free),IL18BP,11,25,0.7889822616696391
+Elastic Net — all genes (leak-free),TNFRSF21,10,25,0.7703042705240672
+Elastic Net — all genes (leak-free),ECHDC3,9,25,0.9632522959426996
+Elastic Net — all genes (leak-free),ACSL3,9,25,0.6954618775826503
+Elastic Net — all genes (leak-free),PHGDH,9,25,0.6792513917171952
+Elastic Net — all genes (leak-free),IPO11,7,25,0.9867409464539235
+Elastic Net — all genes (leak-free),FBLN2,7,25,0.9121581674600094
+Elastic Net — all genes (leak-free),DHX40,7,25,0.8225254249550131
+Elastic Net — all genes (leak-free),LGALS1,7,25,0.7880183371279299
+Elastic Net — all genes (leak-free),NECTIN3,6,25,1.073120984022265
+Elastic Net — all genes (leak-free),SLC26A6,6,25,0.9068720094010029
+Elastic Net — all genes (leak-free),LOC100507670,6,25,0.8209733013359558
+Elastic Net — all genes (leak-free),RPTOR,6,25,0.7798329052202937
+Elastic Net — all genes (leak-free),LINC01252,6,25,0.7723675286066753
+Elastic Net — all genes (leak-free),TIMM22,6,25,0.745618452713753
+Elastic Net — all genes (leak-free),CD84,6,25,0.7198001654181575
+Elastic Net — all genes (leak-free),MTMR11,6,25,0.6785738945730458
+Elastic Net — all genes (leak-free),SENP6,6,25,0.5511407893928938
+Elastic Net — all genes (leak-free),TCAIM,5,25,1.1746321887154927
+Elastic Net — all genes (leak-free),CISH,5,25,0.8358202770819594
+Elastic Net — all genes (leak-free),TCEAL2,5,25,0.8110084878341773
+Elastic Net — all genes (leak-free),SLC39A4,5,25,0.7844969931626086
+Elastic Net — all genes (leak-free),CAND2,5,25,0.7291450120593226
+Elastic Net — all genes (leak-free),DOK7,5,25,0.6173571656937022
+Elastic Net — all genes (leak-free),BATF3,5,25,0.5648635921145472
+Elastic Net — all genes (leak-free),STX1A,5,25,0.47047548682538237
+Elastic Net — all genes (leak-free),MKRN2,5,25,0.4137066068369326
+Elastic Net — all genes (leak-free),DYNLT3,4,25,1.1663206202419603
+Elastic Net — all genes (leak-free),MRPS14,4,25,0.9461936093779555
+Elastic Net — all genes (leak-free),SF3A1,4,25,0.8534048558550589
+Elastic Net — all genes (leak-free),RECQL5,4,25,0.8439542876859518
+Elastic Net — all genes (leak-free),SATB1,4,25,0.8236591919619723
+Elastic Net — all genes (leak-free),PEX11G,4,25,0.7699059178566438
+Elastic Net — all genes (leak-free),UCN,4,25,0.7147098183529342
+Elastic Net — all genes (leak-free),ZSCAN16,4,25,0.6766580474796863
+Elastic Net — all genes (leak-free),GALNT12,3,25,0.9827551886108007
+Elastic Net — all genes (leak-free),CACNA1I,3,25,0.9567514551101791
+Elastic Net — all genes (leak-free),DGKG,3,25,0.8226233007253777
+Elastic Net — all genes (leak-free),RPP25L,3,25,0.7539902898891286
+Elastic Net — all genes (leak-free),MEIS3P1,3,25,0.7538858965077742
+Elastic Net — all genes (leak-free),CD8B,3,25,0.7407192456335697
+Elastic Net — all genes (leak-free),PRR19,3,25,0.6898713654224672
+Elastic Net — all genes (leak-free),TNIP2,3,25,0.6896989395017429
+Elastic Net — all genes (leak-free),MRPL42P5,3,25,0.6835442144761189
+Elastic Net — all genes (leak-free),ERBIN,3,25,0.6770169115034997
+Elastic Net — all genes (leak-free),IGFBP3,3,25,0.5979967983901332
+Elastic Net — all genes (leak-free),PIEZO1,3,25,0.45737738990174187
+Elastic Net — all genes (leak-free),SYNJ2,2,25,0.9876858256108663
+Elastic Net — all genes (leak-free),HS3ST1,2,25,0.9100153359433916
+Elastic Net — all genes (leak-free),C1orf132,2,25,0.8972184132923633
+Elastic Net — all genes (leak-free),THNSL2,2,25,0.8952776825744351
+Elastic Net — all genes (leak-free),WASH3P,2,25,0.8653439414298811
+Elastic Net — all genes (leak-free),TSLP,2,25,0.8627689563686668
+Elastic Net — all genes (leak-free),ZNF28,2,25,0.861821270210692
+Elastic Net — all genes (leak-free),SYNE2,2,25,0.8284709409105359
+Elastic Net — all genes (leak-free),MED13,2,25,0.8270881010923573
+Elastic Net — all genes (leak-free),CLCF1,2,25,0.81134889845662
+Elastic Net — all genes (leak-free),CCR10,2,25,0.8090388884574035
+Elastic Net — all genes (leak-free),B3GNT3,2,25,0.8049376579542062
+Elastic Net — all genes (leak-free),LCOR,2,25,0.7795637823505115
+Elastic Net — all genes (leak-free),SHROOM4,2,25,0.7640263142657138
+Elastic Net — all genes (leak-free),PRPSAP2,2,25,0.7620080577401451
+Elastic Net — all genes (leak-free),TAB2,2,25,0.7596511088534719
+Elastic Net — all genes (leak-free),FAM120C,2,25,0.7415477690206205
+Elastic Net — all genes (leak-free),SLC35F5,2,25,0.7322499156198854
+Elastic Net — all genes (leak-free),C22orf23,2,25,0.7261324044856232
+Elastic Net — all genes (leak-free),SLC28A1,2,25,0.712522878573771
+Elastic Net — all genes (leak-free),POLR2J,2,25,0.7065538047514172
+Elastic Net — all genes (leak-free),LOC100129434,2,25,0.6942108008304502
+Elastic Net — all genes (leak-free),PRDM8,2,25,0.6906023532516834
+Elastic Net — all genes (leak-free),NUCB2,2,25,0.6865227185034701
+Elastic Net — all genes (leak-free),BPHL,2,25,0.6835587267140324
+Elastic Net — all genes (leak-free),NUDT18,2,25,0.6711236492817196
+Elastic Net — all genes (leak-free),SERPINE2,2,25,0.6607929851045056
+Elastic Net — all genes (leak-free),RAB25,2,25,0.6587029627366052
+Elastic Net — all genes (leak-free),ST7,2,25,0.6502934000040668
+Elastic Net — all genes (leak-free),PCNX3,2,25,0.6411934589154445
+Elastic Net — all genes (leak-free),ABCA1,2,25,0.62958863705375
+Elastic Net — all genes (leak-free),SLC16A10,2,25,0.6140313741565573
+Elastic Net — all genes (leak-free),RPL3L,2,25,0.6039496085277165
+Elastic Net — all genes (leak-free),CC2D1B,2,25,0.5856982238257942
+Elastic Net — all genes (leak-free),SCAF11,2,25,0.5604883167529002
+Elastic Net — all genes (leak-free),MFSD10,2,25,0.5540330537828271
+Elastic Net — all genes (leak-free),CACNB3,2,25,0.526890633598984
+Elastic Net — all genes (leak-free),MB21D2,2,25,0.5046378877724893
+Elastic Net — all genes (leak-free),FMNL1,2,25,0.45129549457756907
+Elastic Net — all genes (leak-free),TNF,2,25,0.39079233555796833
+Elastic Net — all genes (leak-free),RAB34,2,25,0.3634300677301552
+Elastic Net — all genes (leak-free),MANEA,2,25,0.3575956051815369
+Elastic Net — all genes (leak-free),GCSH,2,25,0.35026705323138474
+Elastic Net — all genes (leak-free),TBC1D23,2,25,0.2933681908613141
+Elastic Net — all genes (leak-free),DDB2,2,25,0.24776073655873151
+Elastic Net — all genes (leak-free),DDIT4,1,25,1.2247695269609706
+Elastic Net — all genes (leak-free),GABPB1,1,25,1.1139255699287043
+Elastic Net — all genes (leak-free),TENM1,1,25,1.1086853205470308
+Elastic Net — all genes (leak-free),HAR1A,1,25,1.1003954210257636
+Elastic Net — all genes (leak-free),DOT1L,1,25,1.0605014952630738
+Elastic Net — all genes (leak-free),PHAX,1,25,1.0591405283260769
+Elastic Net — all genes (leak-free),HBB,1,25,1.0093845232732952
+Elastic Net — all genes (leak-free),TNP1,1,25,0.9977441580431909
+Elastic Net — all genes (leak-free),NINJ2,1,25,0.9901741210212345
+Elastic Net — all genes (leak-free),ABCB1,1,25,0.9853218161902006
+Elastic Net — all genes (leak-free),TROAP,1,25,0.9769360565679227
+Elastic Net — all genes (leak-free),SNRPD1,1,25,0.9663994483579322
+Elastic Net — all genes (leak-free),FAM180B,1,25,0.9662687502439844
+Elastic Net — all genes (leak-free),SCRN3,1,25,0.9550039520469829
+Elastic Net — all genes (leak-free),LAPTM4B,1,25,0.95025752829347
+Elastic Net — all genes (leak-free),BCR,1,25,0.9397895986679892
+Elastic Net — all genes (leak-free),CTSH,1,25,0.9324883636685078
+Elastic Net — all genes (leak-free),ZNF76,1,25,0.9303184351122138
+Elastic Net — all genes (leak-free),YES1,1,25,0.9219859608387921
+Elastic Net — all genes (leak-free),LOC284648,1,25,0.904975214296897
+Elastic Net — all genes (leak-free),TICAM1,1,25,0.902434915203118
+Elastic Net — all genes (leak-free),HHATL,1,25,0.8812679336513024
+Elastic Net — all genes (leak-free),LOC101929633,1,25,0.8740041719655852
+Elastic Net — all genes (leak-free),PRRG3,1,25,0.8659220973473817
+Elastic Net — all genes (leak-free),TNIP3,1,25,0.8461385810418582
+Elastic Net — all genes (leak-free),ENPP3,1,25,0.8434432346720996
+Elastic Net — all genes (leak-free),TRADD,1,25,0.8431743691199206
+Elastic Net — all genes (leak-free),FAM13A,1,25,0.8397443284747501
+Elastic Net — all genes (leak-free),SOS2,1,25,0.8396493771058768
+Elastic Net — all genes (leak-free),MYOM2,1,25,0.8221179674628998
+Elastic Net — all genes (leak-free),DBF4,1,25,0.8147884141690134
+Elastic Net — all genes (leak-free),ATP2A1,1,25,0.8104141776141078
+Elastic Net — all genes (leak-free),CD70,1,25,0.80701123930394
+Elastic Net — all genes (leak-free),IKZF2,1,25,0.77671168330447
+Elastic Net — all genes (leak-free),LINC00459,1,25,0.7701084116821363
+Elastic Net — all genes (leak-free),A1BG,1,25,0.7628383481428752
+Elastic Net — all genes (leak-free),MAP3K12,1,25,0.7596659529334698
+Elastic Net — all genes (leak-free),ADPRHL1,1,25,0.74553558300592
+Elastic Net — all genes (leak-free),LOC105369911,1,25,0.742455754600387
+Elastic Net — all genes (leak-free),PLD2,1,25,0.7386570666617156
+Elastic Net — all genes (leak-free),HIC1,1,25,0.7360191787375763
+Elastic Net — all genes (leak-free),FAM122A,1,25,0.7359163494817919
+Elastic Net — all genes (leak-free),SLC35D1,1,25,0.7289179276760452
+Elastic Net — all genes (leak-free),GCDH,1,25,0.7117948775150722
+Elastic Net — all genes (leak-free),SNTG2,1,25,0.7106628014574546
+Elastic Net — all genes (leak-free),TRIM37,1,25,0.7094072843396853
+Elastic Net — all genes (leak-free),PRAMEF7,1,25,0.7093954182427514
+Elastic Net — all genes (leak-free),NFAM1,1,25,0.7065503958459529
+Elastic Net — all genes (leak-free),KANK1,1,25,0.699070243377243
+Elastic Net — all genes (leak-free),WDR11,1,25,0.696515675954386
+Elastic Net — all genes (leak-free),RETN,1,25,0.6863956755081175
+Elastic Net — all genes (leak-free),INPP5D,1,25,0.6836790947501217
+Elastic Net — all genes (leak-free),STMN1,1,25,0.6776021272166497
+Elastic Net — all genes (leak-free),ABHD17C,1,25,0.6710844777326657
+Elastic Net — all genes (leak-free),TWSG1,1,25,0.6579989846343319
+Elastic Net — all genes (leak-free),CNGA3,1,25,0.6434935742022204
+Elastic Net — all genes (leak-free),SCFD1,1,25,0.6419459395990766
+Elastic Net — all genes (leak-free),COG1,1,25,0.6418026387678709
+Elastic Net — all genes (leak-free),RAI2,1,25,0.6411788262795077
+Elastic Net — all genes (leak-free),HAUS3,1,25,0.6326049166018534
+Elastic Net — all genes (leak-free),GUCA1A,1,25,0.6320122237401845
+Elastic Net — all genes (leak-free),HGSNAT,1,25,0.624319941087917
+Elastic Net — all genes (leak-free),RBM28,1,25,0.6159968519015971
+Elastic Net — all genes (leak-free),ZNF649,1,25,0.6154839475982323
+Elastic Net — all genes (leak-free),CDC20,1,25,0.6114560853614166
+Elastic Net — all genes (leak-free),UBE2Z,1,25,0.6095107089866667
+Elastic Net — all genes (leak-free),C11orf31,1,25,0.6048303574386547
+Elastic Net — all genes (leak-free),PIK3C2B,1,25,0.5778810314918803
+Elastic Net — all genes (leak-free),ADAM23,1,25,0.5462649974381407
+Elastic Net — all genes (leak-free),FBXO2,1,25,0.5148283698150202
+Elastic Net — all genes (leak-free),TECTA,1,25,0.5029510291916901
+Elastic Net — all genes (leak-free),SSX2IP,1,25,0.49844697430699486
+Elastic Net — all genes (leak-free),LOC101928532,1,25,0.48580212904259157
+Elastic Net — all genes (leak-free),MFF,1,25,0.4606904223971757
+Elastic Net — all genes (leak-free),SGCE,1,25,0.45618277816175096
+Elastic Net — all genes (leak-free),CAMK2N1,1,25,0.44454616213959
+Elastic Net — all genes (leak-free),ARHGEF9,1,25,0.43336816116044197
+Elastic Net — all genes (leak-free),GSTTP2,1,25,0.42493509953564435
+Elastic Net — all genes (leak-free),AMFR,1,25,0.42159895077253756
+Elastic Net — all genes (leak-free),FTSJ3,1,25,0.4065339486150554
+Elastic Net — all genes (leak-free),GAA,1,25,0.38607757719255237
+Elastic Net — all genes (leak-free),PIN4,1,25,0.3780124812272693
+Elastic Net — all genes (leak-free),AGPAT4,1,25,0.37750336761977465
+Elastic Net — all genes (leak-free),DAGLA,1,25,0.3743185922090573
+Elastic Net — all genes (leak-free),PEX13,1,25,0.2571057972372984
+Elastic Net — all genes (leak-free),ANO9,1,25,0.22797602967365246
+Elastic Net — all genes (leak-free),CEP164,1,25,0.22663280713913522
+Elastic Net — all genes (leak-free),NFATC1,1,25,0.22649689760321362
+Elastic Net — all genes (leak-free),P2RX4,1,25,0.22167736042220654
+Elastic Net — all genes (leak-free),TBX10,1,25,0.21110828728531708
+Elastic Net — all genes (leak-free),ZNF496,1,25,0.20378914698127007
+Elastic Net — all genes (leak-free),CA6,1,25,0.17687384903149528
+Elastic Net — all genes (leak-free),AP3M2,1,25,0.16775362154170784
+Elastic Net — all genes (leak-free),NET1,1,25,0.16542718312507665
+Elastic Net — all genes (leak-free),ADCK5,1,25,0.16354125708621933
+Elastic Net — all genes (leak-free),CEP41,1,25,0.13998027748266503
+Elastic Net — all genes (leak-free),MYO3B,1,25,0.08777253898500305
+Elastic Net — all genes (leak-free),DUSP19,1,25,0.06720197749032933
+Elastic Net — candidate genes (79/100 present),BAG1,25,25,1.1962963627310648
+Elastic Net — candidate genes (79/100 present),FCGBP,25,25,0.8948319735511118
+Elastic Net — candidate genes (79/100 present),MKRN2,25,25,0.7448538645322574
+Elastic Net — candidate genes (79/100 present),PHGDH,25,25,0.7259892481747765
+Elastic Net — candidate genes (79/100 present),CC2D1B,25,25,0.6783056021703062
+Elastic Net — candidate genes (79/100 present),CD248,24,25,0.8140057229823997
+Elastic Net — candidate genes (79/100 present),MTMR11,24,25,0.663240356643814
+Elastic Net — candidate genes (79/100 present),MEIS3P1,23,25,0.5681136236068931
+Elastic Net — candidate genes (79/100 present),COL9A2,22,25,0.6129306125617698
+Elastic Net — candidate genes (79/100 present),CISH,20,25,0.596864649094513
+Elastic Net — candidate genes (79/100 present),KBTBD7,18,25,0.5922656396569006
+Elastic Net — candidate genes (79/100 present),SLC16A10,16,25,0.5373310655565364
+Elastic Net — candidate genes (79/100 present),CCDC120,14,25,0.5423539307580897
+Elastic Net — candidate genes (79/100 present),CD8B,14,25,0.5411912563220906
+Elastic Net — candidate genes (79/100 present),CLCF1,14,25,0.5383916881668653
+Elastic Net — candidate genes (79/100 present),LGALS1,13,25,0.5808929939282362
+Elastic Net — candidate genes (79/100 present),BATF3,13,25,0.5406674765007152
+Elastic Net — candidate genes (79/100 present),GHITM,13,25,0.5167816700672833
+Elastic Net — candidate genes (79/100 present),DLST,11,25,0.4898095529853295
+Elastic Net — candidate genes (79/100 present),CD7,10,25,0.43650811992173055
+Elastic Net — candidate genes (79/100 present),FCAR,9,25,0.5875873827691529
+Elastic Net — candidate genes (79/100 present),IFRD1,9,25,0.5166838524305708
+Elastic Net — candidate genes (79/100 present),CD70,8,25,0.5405166262578585
+Elastic Net — candidate genes (79/100 present),VPS41,8,25,0.5196487307311359
+Elastic Net — candidate genes (79/100 present),PRPF6,8,25,0.4636536821104532
+Elastic Net — candidate genes (79/100 present),SERPINE2,7,25,0.5372979470350414
+Elastic Net — candidate genes (79/100 present),TWSG1,6,25,0.4539852723265459
+Elastic Net — candidate genes (79/100 present),UBXN11,5,25,0.5781820556085003
+Elastic Net — candidate genes (79/100 present),ADCK1,5,25,0.44629859817896184
+Elastic Net — candidate genes (79/100 present),CAPRIN1,5,25,0.43795264963372726
+Elastic Net — candidate genes (79/100 present),KCMF1,4,25,0.48273848068016245
+Elastic Net — candidate genes (79/100 present),LRRN3,4,25,0.46308151185806
+Elastic Net — candidate genes (79/100 present),SHROOM4,4,25,0.44120653883901423
+Elastic Net — candidate genes (79/100 present),TBC1D23,4,25,0.3924221512378208
+Elastic Net — candidate genes (79/100 present),SRRM2,3,25,0.5673692060295075
+Elastic Net — candidate genes (79/100 present),TMEM17,3,25,0.5219945695072937
+Elastic Net — candidate genes (79/100 present),CEP164,3,25,0.44193131457816404
+Elastic Net — candidate genes (79/100 present),ANO9,3,25,0.4229158808053861
+Elastic Net — candidate genes (79/100 present),MYCBPAP,3,25,0.41902560713756515
+Elastic Net — candidate genes (79/100 present),ZMAT3,3,25,0.40329873361160246
+Elastic Net — candidate genes (79/100 present),TCEA1,3,25,0.38065575883979813
+Elastic Net — candidate genes (79/100 present),PTPN22,2,25,0.49549634170598955
+Elastic Net — candidate genes (79/100 present),MTCH1,2,25,0.48321573598745315
+Elastic Net — candidate genes (79/100 present),CMTM1,2,25,0.415853803102192
+Elastic Net — candidate genes (79/100 present),LMBR1,2,25,0.38429396185328357
+Elastic Net — candidate genes (79/100 present),GAA,2,25,0.38216868646492064
+Elastic Net — candidate genes (79/100 present),PDE7A,1,25,0.5549196426596441
+Elastic Net — candidate genes (79/100 present),IL15,1,25,0.5119396210089723
+Elastic Net — candidate genes (79/100 present),DRD3,1,25,0.4920965697743173
+Elastic Net — candidate genes (79/100 present),LMF2,1,25,0.47375697522522053
+Elastic Net — candidate genes (79/100 present),P2RX7,1,25,0.4702910649111669
+Elastic Net — candidate genes (79/100 present),FGFRL1,1,25,0.38912940674168084
+Elastic Net — candidate genes (79/100 present),PPM1A,1,25,0.3699791735406655
+Elastic Net — candidate genes (79/100 present),TNRC6C,1,25,0.36378491852498845
+Elastic Net — candidate genes (79/100 present),MYO3B,1,25,0.32301050734191267
+Elastic Net — within-fold top-100 (leak-free),BAG1,18,25,1.3257264535559987
+Elastic Net — within-fold top-100 (leak-free),CD248,15,25,0.8357644559821599
+Elastic Net — within-fold top-100 (leak-free),FCGBP,11,25,0.9989243288081873
+Elastic Net — within-fold top-100 (leak-free),FBLN2,11,25,0.850912823032072
+Elastic Net — within-fold top-100 (leak-free),CD8B,11,25,0.8300159345860663
+Elastic Net — within-fold top-100 (leak-free),PHGDH,11,25,0.6833803657395285
+Elastic Net — within-fold top-100 (leak-free),ACSL3,10,25,0.8727496905300743
+Elastic Net — within-fold top-100 (leak-free),MEIS3P1,10,25,0.8103083657342947
+Elastic Net — within-fold top-100 (leak-free),MTMR11,10,25,0.8027372432619251
+Elastic Net — within-fold top-100 (leak-free),CISH,10,25,0.7654932435603243
+Elastic Net — within-fold top-100 (leak-free),LINC01252,8,25,0.9884598393783729
+Elastic Net — within-fold top-100 (leak-free),DHX40,8,25,0.8246788129922202
+Elastic Net — within-fold top-100 (leak-free),CRLF3,8,25,0.824637072642471
+Elastic Net — within-fold top-100 (leak-free),SENP6,8,25,0.8012781780376896
+Elastic Net — within-fold top-100 (leak-free),IGFBP3,7,25,0.8584015101753432
+Elastic Net — within-fold top-100 (leak-free),SERPINE2,7,25,0.6558065130303313
+Elastic Net — within-fold top-100 (leak-free),PEX11G,6,25,1.2695143424231832
+Elastic Net — within-fold top-100 (leak-free),TCAIM,6,25,1.1597518770028186
+Elastic Net — within-fold top-100 (leak-free),ZNF28,6,25,0.9037805132029048
+Elastic Net — within-fold top-100 (leak-free),SCAF11,6,25,0.7627047967604361
+Elastic Net — within-fold top-100 (leak-free),DOK7,6,25,0.6610023767254587
+Elastic Net — within-fold top-100 (leak-free),CC2D1B,6,25,0.6408604156590947
+Elastic Net — within-fold top-100 (leak-free),MKRN2,6,25,0.6123806202038916
+Elastic Net — within-fold top-100 (leak-free),COL9A2,6,25,0.5838663703834939
+Elastic Net — within-fold top-100 (leak-free),TCEAL2,5,25,1.356364979349388
+Elastic Net — within-fold top-100 (leak-free),LOC100507670,5,25,1.1131403653063514
+Elastic Net — within-fold top-100 (leak-free),SATB1,5,25,1.0964868518708895
+Elastic Net — within-fold top-100 (leak-free),ERBIN,5,25,0.8591250961796877
+Elastic Net — within-fold top-100 (leak-free),BATF3,5,25,0.7399451371218103
+Elastic Net — within-fold top-100 (leak-free),FMNL1,5,25,0.7087818654456368
+Elastic Net — within-fold top-100 (leak-free),PLD2,5,25,0.6816399156884012
+Elastic Net — within-fold top-100 (leak-free),CLCF1,5,25,0.5937848572523747
+Elastic Net — within-fold top-100 (leak-free),IPO11,4,25,0.9388005745494195
+Elastic Net — within-fold top-100 (leak-free),CAND2,4,25,0.8153477002325754
+Elastic Net — within-fold top-100 (leak-free),STX1A,4,25,0.711102805847476
+Elastic Net — within-fold top-100 (leak-free),B3GNT3,4,25,0.6414605403952597
+Elastic Net — within-fold top-100 (leak-free),CD70,4,25,0.536133838356627
+Elastic Net — within-fold top-100 (leak-free),LCOR,3,25,1.1154126742193124
+Elastic Net — within-fold top-100 (leak-free),DSTYK,3,25,0.9129771703606212
+Elastic Net — within-fold top-100 (leak-free),MAP3K12,3,25,0.9032097876945545
+Elastic Net — within-fold top-100 (leak-free),MFSD10,3,25,0.8990553937615607
+Elastic Net — within-fold top-100 (leak-free),CACNB3,3,25,0.8701157333448751
+Elastic Net — within-fold top-100 (leak-free),NUCB2,3,25,0.8605533836560807
+Elastic Net — within-fold top-100 (leak-free),SF3A1,3,25,0.8168755427224431
+Elastic Net — within-fold top-100 (leak-free),PRDM8,3,25,0.8071087381187979
+Elastic Net — within-fold top-100 (leak-free),RAB25,3,25,0.7902313759502068
+Elastic Net — within-fold top-100 (leak-free),MEF2A,3,25,0.7523583302322975
+Elastic Net — within-fold top-100 (leak-free),BPHL,3,25,0.7090584395609695
+Elastic Net — within-fold top-100 (leak-free),CD7,3,25,0.6768071474622444
+Elastic Net — within-fold top-100 (leak-free),AGPAT4,3,25,0.6692307755757603
+Elastic Net — within-fold top-100 (leak-free),ZNF496,3,25,0.6556336958990335
+Elastic Net — within-fold top-100 (leak-free),CD84,3,25,0.6551011753290413
+Elastic Net — within-fold top-100 (leak-free),PEX16,3,25,0.5996258799034342
+Elastic Net — within-fold top-100 (leak-free),DLST,3,25,0.5620970849020291
+Elastic Net — within-fold top-100 (leak-free),THNSL2,2,25,1.488970376437505
+Elastic Net — within-fold top-100 (leak-free),NECTIN3,2,25,1.4051329405906934
+Elastic Net — within-fold top-100 (leak-free),NUDT18,2,25,1.2528936981711465
+Elastic Net — within-fold top-100 (leak-free),PHAX,2,25,1.0639916353454253
+Elastic Net — within-fold top-100 (leak-free),UCN,2,25,1.0296847698962013
+Elastic Net — within-fold top-100 (leak-free),IL18BP,2,25,0.9743131315613738
+Elastic Net — within-fold top-100 (leak-free),DBF4,2,25,0.9609605645158392
+Elastic Net — within-fold top-100 (leak-free),CAMK2N1,2,25,0.9218024610893669
+Elastic Net — within-fold top-100 (leak-free),RAB34,2,25,0.9202896276062524
+Elastic Net — within-fold top-100 (leak-free),CTSH,2,25,0.9019394473608187
+Elastic Net — within-fold top-100 (leak-free),GAS8,2,25,0.8961433205095004
+Elastic Net — within-fold top-100 (leak-free),TECTA,2,25,0.8746781349922829
+Elastic Net — within-fold top-100 (leak-free),PCNX3,2,25,0.8461580382354756
+Elastic Net — within-fold top-100 (leak-free),PSMD3,2,25,0.830165114833185
+Elastic Net — within-fold top-100 (leak-free),MRPS14,2,25,0.8163984651492894
+Elastic Net — within-fold top-100 (leak-free),TNF,2,25,0.8157745304707757
+Elastic Net — within-fold top-100 (leak-free),C5orf34,2,25,0.8123687719454169
+Elastic Net — within-fold top-100 (leak-free),ADAM23,2,25,0.8031923804650003
+Elastic Net — within-fold top-100 (leak-free),FAM172A,2,25,0.7663936268235548
+Elastic Net — within-fold top-100 (leak-free),NINJ2,2,25,0.7651254319959293
+Elastic Net — within-fold top-100 (leak-free),WASH3P,2,25,0.7642621717451454
+Elastic Net — within-fold top-100 (leak-free),FABP5,2,25,0.7509801063215433
+Elastic Net — within-fold top-100 (leak-free),SLC16A10,2,25,0.7469533020130976
+Elastic Net — within-fold top-100 (leak-free),LOC101929633,2,25,0.74691984589005
+Elastic Net — within-fold top-100 (leak-free),KRT23,2,25,0.7399509864277874
+Elastic Net — within-fold top-100 (leak-free),CCR9,2,25,0.7342174181385113
+Elastic Net — within-fold top-100 (leak-free),ZNF682,2,25,0.6875221168028827
+Elastic Net — within-fold top-100 (leak-free),CCDC120,2,25,0.67802479520368
+Elastic Net — within-fold top-100 (leak-free),SLC7A8,2,25,0.6683492204024082
+Elastic Net — within-fold top-100 (leak-free),LGALS1,2,25,0.6343444792732955
+Elastic Net — within-fold top-100 (leak-free),KCNN3,2,25,0.6292586241772324
+Elastic Net — within-fold top-100 (leak-free),C1orf132,2,25,0.6249715091029574
+Elastic Net — within-fold top-100 (leak-free),CAPRIN1,2,25,0.6033795925555848
+Elastic Net — within-fold top-100 (leak-free),BPI,2,25,0.5667428569973083
+Elastic Net — within-fold top-100 (leak-free),FAM122A,2,25,0.5176729237223983
+Elastic Net — within-fold top-100 (leak-free),HYAL3,2,25,0.5150823764387503
+Elastic Net — within-fold top-100 (leak-free),EXO5,2,25,0.5037552430458755
+Elastic Net — within-fold top-100 (leak-free),TWSG1,2,25,0.372166387722763
+Elastic Net — within-fold top-100 (leak-free),SLC35F5,1,25,1.4798521290875626
+Elastic Net — within-fold top-100 (leak-free),GCSH,1,25,1.4504906147843213
+Elastic Net — within-fold top-100 (leak-free),AWAT1,1,25,1.4330068504289861
+Elastic Net — within-fold top-100 (leak-free),MT1E,1,25,1.3128798802010093
+Elastic Net — within-fold top-100 (leak-free),PLXNA3,1,25,1.305597833618354
+Elastic Net — within-fold top-100 (leak-free),RECQL5,1,25,1.2992488543145682
+Elastic Net — within-fold top-100 (leak-free),EGR1,1,25,1.248979515224326
+Elastic Net — within-fold top-100 (leak-free),HMGN3,1,25,1.231430691167168
+Elastic Net — within-fold top-100 (leak-free),HBB,1,25,1.2036672195844247
+Elastic Net — within-fold top-100 (leak-free),LAPTM4B,1,25,1.1851329132199628
+Elastic Net — within-fold top-100 (leak-free),LMBR1,1,25,1.1693457843374022
+Elastic Net — within-fold top-100 (leak-free),ZNF76,1,25,1.154226512495304
+Elastic Net — within-fold top-100 (leak-free),RPP25L,1,25,1.1194255102948871
+Elastic Net — within-fold top-100 (leak-free),DGKG,1,25,1.1169905263537363
+Elastic Net — within-fold top-100 (leak-free),USP26,1,25,1.1025478306200949
+Elastic Net — within-fold top-100 (leak-free),ABCA1,1,25,1.0911303926553473
+Elastic Net — within-fold top-100 (leak-free),SEC24C,1,25,1.083513393345082
+Elastic Net — within-fold top-100 (leak-free),OSGIN2,1,25,1.0293908663264641
+Elastic Net — within-fold top-100 (leak-free),SH2D1B,1,25,1.021464076327502
+Elastic Net — within-fold top-100 (leak-free),DAGLA,1,25,1.0214074452572648
+Elastic Net — within-fold top-100 (leak-free),EIF3H,1,25,1.0191320901234047
+Elastic Net — within-fold top-100 (leak-free),FOXL2,1,25,0.9842098139022623
+Elastic Net — within-fold top-100 (leak-free),SOS2,1,25,0.9675951874542756
+Elastic Net — within-fold top-100 (leak-free),PAN2,1,25,0.9661901497486897
+Elastic Net — within-fold top-100 (leak-free),AP3M2,1,25,0.9627848496737167
+Elastic Net — within-fold top-100 (leak-free),PPP1CC,1,25,0.9456897304095156
+Elastic Net — within-fold top-100 (leak-free),PDE9A,1,25,0.9312696600161938
+Elastic Net — within-fold top-100 (leak-free),TNFRSF21,1,25,0.9245965489432506
+Elastic Net — within-fold top-100 (leak-free),UBA3,1,25,0.9227968241350871
+Elastic Net — within-fold top-100 (leak-free),CHN1,1,25,0.907086225182232
+Elastic Net — within-fold top-100 (leak-free),MANEA,1,25,0.8940822977154347
+Elastic Net — within-fold top-100 (leak-free),GSTK1,1,25,0.8858835038285717
+Elastic Net — within-fold top-100 (leak-free),P2RX7,1,25,0.8854355350867211
+Elastic Net — within-fold top-100 (leak-free),LMF2,1,25,0.8758941194982229
+Elastic Net — within-fold top-100 (leak-free),SLC35D1,1,25,0.8701314918934171
+Elastic Net — within-fold top-100 (leak-free),DCAF12L1,1,25,0.8698910344569292
+Elastic Net — within-fold top-100 (leak-free),GJC1,1,25,0.8655467473854183
+Elastic Net — within-fold top-100 (leak-free),SYMPK,1,25,0.8616534791255803
+Elastic Net — within-fold top-100 (leak-free),GALNT12,1,25,0.8590858309913532
+Elastic Net — within-fold top-100 (leak-free),TNIP3,1,25,0.8567499611546181
+Elastic Net — within-fold top-100 (leak-free),A1BG,1,25,0.852508830301411
+Elastic Net — within-fold top-100 (leak-free),VENTXP7,1,25,0.8508779227488124
+Elastic Net — within-fold top-100 (leak-free),ITGA4,1,25,0.8476070872865337
+Elastic Net — within-fold top-100 (leak-free),GREM1,1,25,0.8406809202863668
+Elastic Net — within-fold top-100 (leak-free),ZFC3H1,1,25,0.8176562494715941
+Elastic Net — within-fold top-100 (leak-free),BRICD5,1,25,0.815049926070173
+Elastic Net — within-fold top-100 (leak-free),GHITM,1,25,0.8138306638322804
+Elastic Net — within-fold top-100 (leak-free),TMEM62,1,25,0.8136230828161174
+Elastic Net — within-fold top-100 (leak-free),C5orf22,1,25,0.8125572294834442
+Elastic Net — within-fold top-100 (leak-free),FAM120C,1,25,0.8070267885588353
+Elastic Net — within-fold top-100 (leak-free),SPIDR,1,25,0.8069731677886087
+Elastic Net — within-fold top-100 (leak-free),ZNF264,1,25,0.7937786029959324
+Elastic Net — within-fold top-100 (leak-free),PKLR,1,25,0.7858040431865059
+Elastic Net — within-fold top-100 (leak-free),CNTNAP1,1,25,0.7765324998607818
+Elastic Net — within-fold top-100 (leak-free),A4GALT,1,25,0.7717921380594029
+Elastic Net — within-fold top-100 (leak-free),ASB7,1,25,0.7710426662000314
+Elastic Net — within-fold top-100 (leak-free),STMN1,1,25,0.770304467827498
+Elastic Net — within-fold top-100 (leak-free),RHOC,1,25,0.7681808886804632
+Elastic Net — within-fold top-100 (leak-free),AGFG1,1,25,0.7657283504817952
+Elastic Net — within-fold top-100 (leak-free),ATP5I,1,25,0.7465046312222264
+Elastic Net — within-fold top-100 (leak-free),TCEA1,1,25,0.7462362696559678
+Elastic Net — within-fold top-100 (leak-free),FAM127A,1,25,0.733744967726628
+Elastic Net — within-fold top-100 (leak-free),STK17B,1,25,0.7320996600530398
+Elastic Net — within-fold top-100 (leak-free),DPP9,1,25,0.7319379832622903
+Elastic Net — within-fold top-100 (leak-free),NHS,1,25,0.7190330384196867
+Elastic Net — within-fold top-100 (leak-free),NREP,1,25,0.7154175516202891
+Elastic Net — within-fold top-100 (leak-free),NDUFV3,1,25,0.7097813998913846
+Elastic Net — within-fold top-100 (leak-free),MTMR12,1,25,0.7063865267646108
+Elastic Net — within-fold top-100 (leak-free),HAUS3,1,25,0.6997073366771035
+Elastic Net — within-fold top-100 (leak-free),LEF1,1,25,0.690381120896657
+Elastic Net — within-fold top-100 (leak-free),ELMO3,1,25,0.6888977159854177
+Elastic Net — within-fold top-100 (leak-free),MAPK7,1,25,0.6839986292553605
+Elastic Net — within-fold top-100 (leak-free),FMC1,1,25,0.6702822151532815
+Elastic Net — within-fold top-100 (leak-free),MTCH1,1,25,0.6609689429204981
+Elastic Net — within-fold top-100 (leak-free),NET1,1,25,0.6590603033751647
+Elastic Net — within-fold top-100 (leak-free),CIC,1,25,0.6588669231288045
+Elastic Net — within-fold top-100 (leak-free),CYP11A1,1,25,0.6539186245581573
+Elastic Net — within-fold top-100 (leak-free),GNMT,1,25,0.6233507536271362
+Elastic Net — within-fold top-100 (leak-free),CCDC186,1,25,0.6197306107699624
+Elastic Net — within-fold top-100 (leak-free),TRAFD1,1,25,0.6188270199194539
+Elastic Net — within-fold top-100 (leak-free),MCCC2,1,25,0.612817403499416
+Elastic Net — within-fold top-100 (leak-free),HDC,1,25,0.6012165230540463
+Elastic Net — within-fold top-100 (leak-free),NME1-NME2,1,25,0.5910825452838359
+Elastic Net — within-fold top-100 (leak-free),WASH1,1,25,0.5854354278623549
+Elastic Net — within-fold top-100 (leak-free),ZNF644,1,25,0.5798695756210936
+Elastic Net — within-fold top-100 (leak-free),RPL3L,1,25,0.5644758550280081
+Elastic Net — within-fold top-100 (leak-free),GATAD1,1,25,0.5567566934276448
+Elastic Net — within-fold top-100 (leak-free),TXLNG,1,25,0.5485935669199261
+Elastic Net — within-fold top-100 (leak-free),TBX10,1,25,0.49460442151161055
+Elastic Net — within-fold top-100 (leak-free),BCR,1,25,0.4883811314791379
+Elastic Net — within-fold top-100 (leak-free),C8orf34,1,25,0.48714470076018
+Elastic Net — within-fold top-100 (leak-free),TENM1,1,25,0.4780353527657551
+Elastic Net — within-fold top-100 (leak-free),GSTP1,1,25,0.4717690146100114
+Elastic Net — within-fold top-100 (leak-free),PIEZO1,1,25,0.47054951468285805
+Elastic Net — within-fold top-100 (leak-free),HEMGN,1,25,0.4663140241648578
+Elastic Net — within-fold top-100 (leak-free),LRRN3,1,25,0.4568903701295434
+Elastic Net — within-fold top-100 (leak-free),POLR2L,1,25,0.4375098671699511
+Elastic Net — within-fold top-100 (leak-free),CDK14,1,25,0.42844570484430605
+Elastic Net — within-fold top-100 (leak-free),CA6,1,25,0.4274214478735741
+Elastic Net — within-fold top-100 (leak-free),OR2B3,1,25,0.3792026356849733
+Elastic Net — within-fold top-100 (leak-free),NLRP5,1,25,0.3653246245210167
+Elastic Net — within-fold top-100 (leak-free),IPCEF1,1,25,0.3598614482419288
+Random Forest — candidate genes (79/100 present),CD8B,25,25,0.07000854381187144
+Random Forest — candidate genes (79/100 present),LGALS1,25,25,0.05177630222103944
+Random Forest — candidate genes (79/100 present),COL9A2,24,25,0.0844487023250113
+Random Forest — candidate genes (79/100 present),CISH,24,25,0.05290674146360234
+Random Forest — candidate genes (79/100 present),BAG1,24,25,0.0343845478393858
+Random Forest — candidate genes (79/100 present),CD248,23,25,0.03116654301225723
+Random Forest — candidate genes (79/100 present),CLCF1,22,25,0.034891938446882244
+Random Forest — candidate genes (79/100 present),CEP164,21,25,0.043562317366078976
+Random Forest — candidate genes (79/100 present),FCGBP,21,25,0.0327418697612771
+Random Forest — candidate genes (79/100 present),SLC16A10,21,25,0.02831916220651844
+Random Forest — candidate genes (79/100 present),PHGDH,20,25,0.026348199937147855
+Random Forest — candidate genes (79/100 present),MTCH1,19,25,0.01869058441114116
+Random Forest — candidate genes (79/100 present),MTMR11,18,25,0.04603356000595991
+Random Forest — candidate genes (79/100 present),MEIS3P1,18,25,0.020741447268533067
+Random Forest — candidate genes (79/100 present),CCDC120,16,25,0.02170405631600482
+Random Forest — candidate genes (79/100 present),SERPINE2,15,25,0.02369375953488155
+Random Forest — candidate genes (79/100 present),CRLF3,14,25,0.027368557332524253
+Random Forest — candidate genes (79/100 present),DLST,10,25,0.021683450745340907
+Random Forest — candidate genes (79/100 present),CC2D1B,10,25,0.018302629135465286
+Random Forest — candidate genes (79/100 present),GHITM,9,25,0.02531705667091104
+Random Forest — candidate genes (79/100 present),ZFYVE21,9,25,0.023711062994284306
+Random Forest — candidate genes (79/100 present),P2RX7,9,25,0.022471090685444207
+Random Forest — candidate genes (79/100 present),CD7,9,25,0.020653825385753017
+Random Forest — candidate genes (79/100 present),CAPRIN1,8,25,0.018882532208318537
+Random Forest — candidate genes (79/100 present),BATF3,6,25,0.018953003075037434
+Random Forest — candidate genes (79/100 present),CD70,6,25,0.016330812422075132
+Random Forest — candidate genes (79/100 present),TCEA1,6,25,0.014955490161786633
+Random Forest — candidate genes (79/100 present),MKRN2,5,25,0.021489101806219456
+Random Forest — candidate genes (79/100 present),GDPD5,5,25,0.019947228864085714
+Random Forest — candidate genes (79/100 present),ADCK1,5,25,0.018377174285617245
+Random Forest — candidate genes (79/100 present),IL15,5,25,0.0182851185637345
+Random Forest — candidate genes (79/100 present),PDE7A,4,25,0.019477769104266737
+Random Forest — candidate genes (79/100 present),FGFRL1,4,25,0.01707357864445931
+Random Forest — candidate genes (79/100 present),TBC1D23,4,25,0.016505691268516334
+Random Forest — candidate genes (79/100 present),PRPF6,4,25,0.015871368061802206
+Random Forest — candidate genes (79/100 present),CAPN3,4,25,0.013261713791165584
+Random Forest — candidate genes (79/100 present),LMF2,3,25,0.017067301618342585
+Random Forest — candidate genes (79/100 present),ABLIM1,3,25,0.01562534139634728
+Random Forest — candidate genes (79/100 present),LMBR1,3,25,0.013200487659855223
+Random Forest — candidate genes (79/100 present),LRRN3,2,25,0.01981188126817396
+Random Forest — candidate genes (79/100 present),SHROOM4,2,25,0.01827534120375631
+Random Forest — candidate genes (79/100 present),GAA,2,25,0.018226124863733876
+Random Forest — candidate genes (79/100 present),MYCBPAP,2,25,0.015636280931047554
+Random Forest — candidate genes (79/100 present),TMEM17,2,25,0.013476583483709666
+Random Forest — candidate genes (79/100 present),DRD3,1,25,0.019539557223083398
+Random Forest — candidate genes (79/100 present),MYO3B,1,25,0.019491196432964163
+Random Forest — candidate genes (79/100 present),PTPN22,1,25,0.014962324473294798
+Random Forest — candidate genes (79/100 present),TDP1,1,25,0.014041886092472027
+Random Forest — candidate genes (79/100 present),VPS41,1,25,0.013287232056928359
+Random Forest — candidate genes (79/100 present),KCMF1,1,25,0.012424301260422361
+Random Forest — candidate genes (79/100 present),PTPRC,1,25,0.012412052507099276
+Random Forest — candidate genes (79/100 present),G3BP1,1,25,0.01198233525692589
+Random Forest — candidate genes (79/100 present),TNRC6C,1,25,0.011535411388414265
+XGBoost — candidate genes (79/100 present),CISH,25,25,0.05783145748078823
+XGBoost — candidate genes (79/100 present),CLCF1,22,25,0.04329988089474765
+XGBoost — candidate genes (79/100 present),CD8B,22,25,0.03937286997891285
+XGBoost — candidate genes (79/100 present),LGALS1,21,25,0.05171158333264646
+XGBoost — candidate genes (79/100 present),SLC16A10,20,25,0.04577478636056185
+XGBoost — candidate genes (79/100 present),MEIS3P1,17,25,0.02567386380670702
+XGBoost — candidate genes (79/100 present),MTMR11,16,25,0.049453191459178925
+XGBoost — candidate genes (79/100 present),FCGBP,16,25,0.04351095831952989
+XGBoost — candidate genes (79/100 present),BAG1,16,25,0.02947369107278064
+XGBoost — candidate genes (79/100 present),CAPRIN1,16,25,0.02920262864790857
+XGBoost — candidate genes (79/100 present),CEP164,15,25,0.043864747633536656
+XGBoost — candidate genes (79/100 present),PHGDH,15,25,0.041962904607256254
+XGBoost — candidate genes (79/100 present),COL9A2,15,25,0.0336857861528794
+XGBoost — candidate genes (79/100 present),CD7,15,25,0.02779120852549871
+XGBoost — candidate genes (79/100 present),CD248,14,25,0.028908809780010154
+XGBoost — candidate genes (79/100 present),FCAR,13,25,0.025152997758526068
+XGBoost — candidate genes (79/100 present),SERPINE2,11,25,0.034012241289019585
+XGBoost — candidate genes (79/100 present),MTCH1,11,25,0.027221972630782562
+XGBoost — candidate genes (79/100 present),ZFYVE21,10,25,0.02983258254826069
+XGBoost — candidate genes (79/100 present),GHITM,10,25,0.028323609940707685
+XGBoost — candidate genes (79/100 present),DLST,10,25,0.020987966749817132
+XGBoost — candidate genes (79/100 present),PDE7A,9,25,0.02457296268807517
+XGBoost — candidate genes (79/100 present),MKRN2,8,25,0.026818777667358518
+XGBoost — candidate genes (79/100 present),GDPD5,7,25,0.03546817973256111
+XGBoost — candidate genes (79/100 present),SUPT5H,7,25,0.03350064743842397
+XGBoost — candidate genes (79/100 present),BATF3,7,25,0.031363925497446744
+XGBoost — candidate genes (79/100 present),LRRN3,7,25,0.028403336448328837
+XGBoost — candidate genes (79/100 present),CD70,7,25,0.024764346357967173
+XGBoost — candidate genes (79/100 present),CC2D1B,7,25,0.019780453028423444
+XGBoost — candidate genes (79/100 present),TBC1D23,6,25,0.02576346741989255
+XGBoost — candidate genes (79/100 present),TCEA1,6,25,0.024240668552617233
+XGBoost — candidate genes (79/100 present),LMF2,5,25,0.0295218326151371
+XGBoost — candidate genes (79/100 present),CIC,5,25,0.02412588186562061
+XGBoost — candidate genes (79/100 present),CCDC120,5,25,0.023290334828197957
+XGBoost — candidate genes (79/100 present),PTPRC,5,25,0.020214584097266196
+XGBoost — candidate genes (79/100 present),IL15,5,25,0.019101190380752087
+XGBoost — candidate genes (79/100 present),SHROOM4,4,25,0.040641100611537695
+XGBoost — candidate genes (79/100 present),PRPF6,4,25,0.036276789382100105
+XGBoost — candidate genes (79/100 present),TDP1,4,25,0.022737638093531132
+XGBoost — candidate genes (79/100 present),CAPN3,4,25,0.02249244274571538
+XGBoost — candidate genes (79/100 present),ABLIM1,4,25,0.0213994849473238
+XGBoost — candidate genes (79/100 present),SRRM2,4,25,0.021203843178227544
+XGBoost — candidate genes (79/100 present),RNF38,4,25,0.02101276465691626
+XGBoost — candidate genes (79/100 present),CRLF3,3,25,0.05609571126600107
+XGBoost — candidate genes (79/100 present),TMEM17,3,25,0.035501373931765556
+XGBoost — candidate genes (79/100 present),P2RX7,3,25,0.023318079610665638
+XGBoost — candidate genes (79/100 present),MYCBPAP,3,25,0.02160501976807912
+XGBoost — candidate genes (79/100 present),IFRD1,3,25,0.0201389966532588
+XGBoost — candidate genes (79/100 present),PPM1A,3,25,0.020076989196240902
+XGBoost — candidate genes (79/100 present),MYO3B,2,25,0.03863205388188362
+XGBoost — candidate genes (79/100 present),JAK1,2,25,0.03528921864926815
+XGBoost — candidate genes (79/100 present),ADCK1,2,25,0.032245040871202946
+XGBoost — candidate genes (79/100 present),YME1L1,2,25,0.029988103546202183
+XGBoost — candidate genes (79/100 present),VPS41,2,25,0.02296895394101739
+XGBoost — candidate genes (79/100 present),G3BP1,2,25,0.021545644849538803
+XGBoost — candidate genes (79/100 present),MGAT2,2,25,0.019630728289484978
+XGBoost — candidate genes (79/100 present),EZH2,2,25,0.019599036313593388
+XGBoost — candidate genes (79/100 present),MATR3,2,25,0.016559256706386805
+XGBoost — candidate genes (79/100 present),ANO9,1,25,0.0322500541806221
+XGBoost — candidate genes (79/100 present),DRD3,1,25,0.024243442341685295
+XGBoost — candidate genes (79/100 present),UBXN11,1,25,0.02391524612903595
+XGBoost — candidate genes (79/100 present),TNRC6C,1,25,0.021083125844597816
+XGBoost — candidate genes (79/100 present),KCMF1,1,25,0.020823610946536064
+XGBoost — candidate genes (79/100 present),ZMAT3,1,25,0.020610744133591652
+XGBoost — candidate genes (79/100 present),RCN2,1,25,0.02036445215344429
+XGBoost — candidate genes (79/100 present),KBTBD7,1,25,0.019196176901459694
+XGBoost — candidate genes (79/100 present),TRIM13,1,25,0.018151892349123955
+XGBoost — candidate genes (79/100 present),TWSG1,1,25,0.015017354860901833

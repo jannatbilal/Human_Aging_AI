@@ -1,0 +1,89 @@
+model,gene,mean_abs_shap,coefficient
+Elastic Net - published panel (leak-free),CD248,3.2429985168953173,-4.070311740325172
+Elastic Net - published panel (leak-free),NELL2,2.9624959491359357,3.627713051017081
+Elastic Net - published panel (leak-free),LRRN3,1.1194599346651595,-1.335328043319389
+Elastic Net - published panel (leak-free),CD27,1.0057524215254776,-1.2265759713883597
+Elastic Net - published panel (leak-free),LEF1,0.9764198286976752,-1.181162028247941
+Elastic Net - published panel (leak-free),GZMH,0.8935675491704105,1.154415471855883
+Elastic Net - published panel (leak-free),VAMP5,0.8128388310181047,1.0610452464641207
+Elastic Net - published panel (leak-free),CCR7,0.3926065738628732,-0.5015536631442501
+Elastic Net - published panel (leak-free),MYC,0.23445710412131968,-0.29790082953709135
+Elastic Net - candidate genes (79/100 present),BAG1,1.0040899062294664,1.2903953783248614
+Elastic Net - candidate genes (79/100 present),FCGBP,0.7589538946666001,-0.9737130619074038
+Elastic Net - candidate genes (79/100 present),CD248,0.6566404104226676,-0.8241542997293942
+Elastic Net - candidate genes (79/100 present),MKRN2,0.636126557091715,-0.7956268750394871
+Elastic Net - candidate genes (79/100 present),PHGDH,0.6142762356677146,-0.7794162095054171
+Elastic Net - candidate genes (79/100 present),CC2D1B,0.6001483805281795,0.7611287996760442
+Elastic Net - candidate genes (79/100 present),MTMR11,0.5729928629002077,0.7217920528736163
+Elastic Net - candidate genes (79/100 present),MEIS3P1,0.46123896109059875,-0.6095811616054286
+Elastic Net - candidate genes (79/100 present),CISH,0.44233812921389937,0.5762384081548214
+Elastic Net - candidate genes (79/100 present),COL9A2,0.4325825676222407,0.6069377194757517
+Elastic Net - candidate genes (79/100 present),KBTBD7,0.42047430957996784,-0.5655793922578053
+Elastic Net - candidate genes (79/100 present),CLCF1,0.4164744639090582,0.5025775250758391
+Elastic Net - candidate genes (79/100 present),SLC16A10,0.39397907349574723,-0.4968033855647101
+Elastic Net - candidate genes (79/100 present),CD8B,0.37263135477317855,-0.48062094181811216
+Elastic Net - candidate genes (79/100 present),CCDC120,0.36567791804457594,0.4693869180683046
+Elastic Net - candidate genes (79/100 present),LGALS1,0.3585781253144625,0.4670026944512481
+Elastic Net - candidate genes (79/100 present),BATF3,0.3419617650071441,0.44207532515640685
+Elastic Net - candidate genes (79/100 present),GHITM,0.33663088297338817,-0.42224406213718124
+Elastic Net - candidate genes (79/100 present),FCAR,0.32962089129330513,-0.4259066775836234
+Elastic Net - candidate genes (79/100 present),IFRD1,0.32218444350305614,-0.4009416148817186
+Elastic Net - candidate genes (79/100 present),UBXN11,0.30800779784844773,-0.41010750159847104
+Elastic Net - candidate genes (79/100 present),DLST,0.30434208262711654,0.40588881144046746
+Elastic Net - candidate genes (79/100 present),VPS41,0.2999820275614255,-0.3868692838023166
+Elastic Net - candidate genes (79/100 present),PRPF6,0.29283591359889277,-0.3554166295660934
+Elastic Net - candidate genes (79/100 present),CD7,0.2879509044101702,-0.3575943738519106
+Elastic Net - candidate genes (79/100 present),CAPRIN1,0.28765923019797635,-0.3501880772523348
+Elastic Net - candidate genes (79/100 present),TWSG1,0.2772910756484923,-0.3499076848277013
+Elastic Net - candidate genes (79/100 present),KCMF1,0.2694500606734416,-0.34959567970731353
+Elastic Net - candidate genes (79/100 present),CD70,0.26509977947648744,0.34192647621966155
+Elastic Net - candidate genes (79/100 present),SERPINE2,0.2493508861826205,-0.3208935441886247
+Elastic Net - candidate genes (79/100 present),MYCBPAP,0.23774941304048086,0.29520383089402386
+Elastic Net - candidate genes (79/100 present),SRRM2,0.23756182146180202,0.30024706484353986
+Elastic Net - candidate genes (79/100 present),TMEM17,0.22769785413987284,0.29667285079506867
+Elastic Net - candidate genes (79/100 present),CMTM1,0.21882271916749504,0.2765396466775851
+Elastic Net - candidate genes (79/100 present),SHROOM4,0.21746133308441304,0.2871747416864288
+Elastic Net - candidate genes (79/100 present),ZMAT3,0.21047715848876616,0.25994815048392395
+Elastic Net - candidate genes (79/100 present),TCEA1,0.20893534945267508,-0.27412034865630724
+Elastic Net - candidate genes (79/100 present),TBC1D23,0.20581020327635677,-0.25421951856387
+Elastic Net - candidate genes (79/100 present),ADCK1,0.19602120352399993,0.2519349098226464
+Elastic Net - candidate genes (79/100 present),LRRN3,0.1616597264109885,-0.19283295405878131
+Elastic Net - candidate genes (79/100 present),CEP164,0.14942638550250273,0.20518586661771718
+Elastic Net - candidate genes (79/100 present),SON,0.1464730642118103,0.19065988136696954
+Elastic Net - candidate genes (79/100 present),LMF2,0.14364685013275824,-0.18548641333028104
+Elastic Net - candidate genes (79/100 present),ANO9,0.1374222320970578,0.1759072693513849
+Elastic Net - candidate genes (79/100 present),EIF4G2,0.13571366977624932,-0.1698602421287688
+Elastic Net - candidate genes (79/100 present),FGFRL1,0.1285378713220369,0.16264539699466926
+Elastic Net - candidate genes (79/100 present),PPM1A,0.12652413052171974,-0.14656185666162003
+Elastic Net - candidate genes (79/100 present),MATR3,0.12574374825186965,-0.15134594410523294
+Elastic Net - candidate genes (79/100 present),GAA,0.1202983725931297,0.1505958415323536
+Elastic Net - candidate genes (79/100 present),CRLF3,0.10395769068265705,0.13425418199839093
+Elastic Net - candidate genes (79/100 present),CAPN3,0.10200868985427486,0.12832506751680103
+Elastic Net - candidate genes (79/100 present),IL15,0.09601356613823703,0.11972460069114768
+Elastic Net - candidate genes (79/100 present),P2RX7,0.09275000314829425,0.11205955554306855
+Elastic Net - candidate genes (79/100 present),ABLIM1,0.08350503829107345,-0.10169100035705596
+Elastic Net - candidate genes (79/100 present),TNRC6C,0.08317106640776688,-0.10976828672518714
+Elastic Net - candidate genes (79/100 present),MYO3B,0.08052247833926926,0.10398953733215625
+Elastic Net - candidate genes (79/100 present),MTCH1,0.0799908715400438,0.1026547679424828
+Elastic Net - candidate genes (79/100 present),DRD3,0.07904014387102742,0.09840020347185509
+Elastic Net - candidate genes (79/100 present),PTPN22,0.06717407880438779,-0.0827793858393151
+Elastic Net - candidate genes (79/100 present),SRP54,0.06486502918337751,0.08195812768560727
+Elastic Net - candidate genes (79/100 present),YME1L1,0.0637583820100799,0.07589115634004859
+Elastic Net - candidate genes (79/100 present),TRIM13,0.06257951508505329,0.07825608742917367
+Elastic Net - candidate genes (79/100 present),CIC,0.05836920620920277,0.07420119953344023
+Elastic Net - candidate genes (79/100 present),LMBR1,0.05754095377098224,-0.07284617372834383
+Elastic Net - candidate genes (79/100 present),G3BP1,0.04978169997408271,-0.05788191864247667
+Elastic Net - candidate genes (79/100 present),RCN2,0.04392763104206176,-0.05520873634806136
+Elastic Net - candidate genes (79/100 present),PDE7A,0.03595030608432072,-0.04428276376344159
+Elastic Net - candidate genes (79/100 present),TDP1,0.01971098245110369,0.024743747684197365
+Elastic Net - candidate genes (79/100 present),PTPRC,0.0016725025290849147,-0.0022395012433641223
+Elastic Net - candidate genes (79/100 present),DNA2,0.0,-0.0
+Elastic Net - candidate genes (79/100 present),RNF38,0.0,-0.0
+Elastic Net - candidate genes (79/100 present),ZNF654,0.0,0.0
+Elastic Net - candidate genes (79/100 present),NBPF9,0.0,-0.0
+Elastic Net - candidate genes (79/100 present),GDPD5,0.0,0.0
+Elastic Net - candidate genes (79/100 present),EZH2,0.0,-0.0
+Elastic Net - candidate genes (79/100 present),SUPT5H,0.0,0.0
+Elastic Net - candidate genes (79/100 present),MGAT2,0.0,-0.0
+Elastic Net - candidate genes (79/100 present),ZFYVE21,0.0,0.0
+Elastic Net - candidate genes (79/100 present),JAK1,0.0,0.0

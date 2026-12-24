@@ -1,0 +1,44 @@
+model,validation,harmonisation,mae,r2,r,bias,n_test
+Elastic Net (all common genes),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.827652109319512,-4.2084814483878406,0.2853740433011558,-16.818727536634967,880
+Lasso (all common genes),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.83323516628959,-4.290269144375806,0.2846793737962995,-16.818727248365228,880
+"Random Forest (top-500 genes, in-training selection)",LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.886587565729748,-4.249646718162743,0.2614283786273913,-16.883102720140055,880
+"XGBoost (top-500 genes, in-training selection)",LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.676377687454224,-4.1819191168016765,0.2708037022751193,-16.654520359906282,880
+KNN (PCA-50),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),17.901220754782,-4.914776168071345,0.1121713754973746,-17.901220754782,880
+SVR (PCA-50),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.485478461331383,-4.078505619044078,0.1928961451445512,-16.48404619899547,880
+Ensemble (Elastic Net + XGBoost mean),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.74814867323095,-4.152457933687893,0.3065489458683144,-16.736623948270623,880
+Baseline (predict train mean age),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),harmonised (per-cohort gene z-score),16.818726123055328,-4.275259524508829,8.576486674173354e-16,-16.818726123055328,880
+Elastic Net (all common genes),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),16.946808075950166,-1.5902400523433502,0.4525735401809144,16.818724211780754,106
+Lasso (all common genes),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),16.940283036277314,-1.5773731222465917,0.4614432961402466,16.818723959866784,106
+"Random Forest (top-500 genes, in-training selection)",LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),17.230613929965294,-1.7703881209008938,0.248879407321887,17.11166048632046,106
+"XGBoost (top-500 genes, in-training selection)",LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),16.971048149967483,-1.6671104993547785,0.3134526209641473,16.798339117372034,106
+KNN (PCA-50),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),18.13552116022987,-2.025814319159626,0.0783118502560246,17.957604767995278,106
+SVR (PCA-50),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),16.6036145365503,-1.592315242344068,0.2726622015223098,16.323446090636743,106
+Ensemble (Elastic Net + XGBoost mean),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),16.953625825567514,-1.6203763800874604,0.40278303612334,16.808531664576396,106
+Baseline (predict train mean age),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),harmonised (per-cohort gene z-score),16.972178176324277,-1.7692607152870403,8.164091774403668e-16,16.818726123055324,106
+Elastic Net (all common genes),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),14.826260368173772,-3.3451078800423897,0.2624404606445488,-14.710359742424703,880
+Lasso (all common genes),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),12.626123156547548,-2.4987271665069004,0.2418984130207501,-12.151067103039134,880
+"Random Forest (top-500 genes, in-training selection)",LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),16.6127302234665,-4.104395898402634,0.2632091011012611,-16.609883024436265,880
+"XGBoost (top-500 genes, in-training selection)",LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),14.733382410569623,-3.1942917278132903,0.3128350612150143,-14.691602845625445,880
+KNN (PCA-50),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),14.66928337533686,-3.448351044318126,-0.0083853895723675,-14.61316443438759,880
+SVR (PCA-50),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),12.668687637568382,-2.3935170326259034,0.1505100042745358,-12.639223118524448,880
+Ensemble (Elastic Net + XGBoost mean),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),14.760375619801607,-3.196310992297736,0.3201437244927441,-14.700981294025077,880
+Baseline (predict train mean age),LOCO train GSE58137 (n=106) -> test GSE33828 (n=880),raw (no harmonisation),16.818726123055328,-4.275259524508829,8.576486674173354e-16,-16.818726123055328,880
+Elastic Net (all common genes),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),15.776092456017237,-1.3604578121792992,0.4824416762642129,15.600063461301684,106
+Lasso (all common genes),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),15.637239072357923,-1.3222779116011725,0.4898140638755003,15.450046388732035,106
+"Random Forest (top-500 genes, in-training selection)",LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),16.515272519477875,-1.6080289478794096,0.2675082132000343,16.32223638149447,106
+"XGBoost (top-500 genes, in-training selection)",LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),16.586991254833844,-1.5958533067118743,0.3297246089161264,16.42877603264372,106
+KNN (PCA-50),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),18.241063500058807,-2.060969745852211,0.0174023005688872,18.02603244095126,106
+SVR (PCA-50),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),15.27495395010412,-1.3167136620496045,0.3370591153215697,14.93902973187693,106
+Ensemble (Elastic Net + XGBoost mean),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),16.18154185542554,-1.4722528939253134,0.4331157027903007,16.014419746972703,106
+Baseline (predict train mean age),LOCO train GSE33828 (n=880) -> test GSE58137 (n=106),raw (no harmonisation),16.972178176324277,-1.7692607152870403,8.164091774403668e-16,16.818726123055324,106
+Elastic Net (all common genes),Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.656593893671617,0.1281785888835408,0.3717035761650932,-0.0184954805961088,197
+Lasso (all common genes),Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.649377604898969,0.135788357371142,0.3899059772624324,-0.0257184939196112,197
+"Random Forest (top-500 genes, in-training selection)",Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.582811918550389,0.1463449530745603,0.4018205930623456,0.0325640888437299,197
+"XGBoost (top-500 genes, in-training selection)",Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.468858031772764,0.1916081308961344,0.4475641207063939,-0.0254533921072091,197
+KNN (PCA-50),Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.658216134909573,0.2031740416460047,0.4753258134953143,1.0061240070311648,197
+SVR (PCA-50),Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.209840312029277,0.3031978691220794,0.5833720274496496,1.4689630738297708,197
+Ensemble (Elastic Net + XGBoost mean),Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),6.461710787562145,0.1773604909812893,0.4382607504091534,-0.0219744363516589,197
+Baseline (predict train mean age),Pooled CV 5-fold x2 (both cohorts in train and test),harmonised (per-cohort gene z-score),7.206797174810473,-0.0073469132441833,-1.5316063670894899e-16,-0.0007021635475104,197
+Elastic Net (all common genes),Pooled CV 5-fold x2 (both cohorts in train and test),raw (no harmonisation),5.840972186717431,0.4440690756374406,0.6882438347246109,-0.1066118841837423,197
+Lasso (all common genes),Pooled CV 5-fold x2 (both cohorts in train and test),raw (no harmonisation),5.973983048242443,0.4244355271070436,0.6712791326892364,-0.0924606562529367,197
+Baseline (predict train mean age),Pooled CV 5-fold x2 (both cohorts in train and test),raw (no harmonisation),7.206797174810473,-0.0073469132441833,-1.5316063670894899e-16,-0.0007021635475104,197

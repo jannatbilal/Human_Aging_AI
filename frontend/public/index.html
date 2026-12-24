@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Aging AI — Research Platform</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description"
+        content="An explainable machine learning framework for predicting age from gene expression and prioritizing aging-related compounds. Research prioritization only.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a href="#main" class="visually-hidden">Skip to content</a>
+
+    <!-- Narrow screens only: the rail becomes a drawer behind this bar. -->
+    <header class="topbar">
+        <button type="button" class="burger" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+            aria-controls="rail">
+            <span></span><span></span><span></span>
+        </button>
+        <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true">
+            <rect width="30" height="30" rx="7" fill="#0F5F5B"></rect>
+            <path d="M10 7c0 6 10 10 10 16M20 7c0 6-10 10-10 16M11.5 11h7M11.5 19h7" stroke="#fff" stroke-width="1.6"
+                fill="none" stroke-linecap="round"></path>
+        </svg>
+        <span class="topbar__name">Human Aging AI</span>
+    </header>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="shell">
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Left rail — a fixed column on desktop, a drawer on mobile         -->
+        <!-- ---------------------------------------------------------------- -->
+        <aside class="rail" id="rail">
+            <div class="rail__brand">
+                <svg class="rail__mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+                    <rect width="30" height="30" rx="7" fill="#0F5F5B"></rect>
+                    <path d="M10 7c0 6 10 10 10 16M20 7c0 6-10 10-10 16M11.5 11h7M11.5 19h7" stroke="#fff"
+                        stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+                </svg>
+                <div>
+                    <div class="rail__name">Human Aging AI</div>
+                    <div class="rail__tag">Research platform</div>
+                </div>
+            </div>
+
+            <nav class="rail__nav" id="nav" aria-label="Sections">
+                <button type="button" class="navlink" data-view="dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                        <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                        <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                    </svg>
+                    Overview
+                </button>
+                <button type="button" class="navlink" data-view="genes">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M4 6h16M4 12h10M4 18h6" />
+                    </svg>
+                    Gene ranking
+                    <span class="navlink__count" id="nav-gene-count">100</span>
+                </button>
+                <button type="button" class="navlink" data-view="age-prediction">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M3 17l5-6 4 4 8-9" />
+                    </svg>
+                    Age prediction
+                </button>
+                <button type="button" class="navlink" data-view="protein-features">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <circle cx="6" cy="12" r="2.5" />
+                        <circle cx="18" cy="6" r="2.5" />
+                        <circle cx="18" cy="18" r="2.5" />
+                        <path d="M8.3 11l7.4-4M8.3 13l7.4 4" />
+                    </svg>
+                    Protein features
+                </button>
+                <button type="button" class="navlink" data-view="prioritization">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" />
+                    </svg>
+                    Compounds
+                    <span class="navlink__count" id="nav-compound-count">85</span>
+                </button>
+
+                <div class="rail__group">Interactive</div>
+                <button type="button" class="navlink" data-view="explorer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                        <circle cx="9" cy="7" r="2" fill="currentColor" stroke="none" />
+                        <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none" />
+                        <circle cx="7" cy="17" r="2" fill="currentColor" stroke="none" />
+                    </svg>
+                    Score explorer
+                </button>
+                <button type="button" class="navlink" data-view="submit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    Submit evidence
+                </button>
+
+                <div class="rail__group">About</div>
+                <button type="button" class="navlink" data-view="related-work">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <path d="M5 4h11l3 3v13H5z" />
+                        <path d="M9 10h6M9 14h6" />
+                    </svg>
+                    Related work
+                </button>
+                <button type="button" class="navlink" data-view="limitations">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 8v5M12 16h.01" />
+                    </svg>
+                    Limitations
+                </button>
+            </nav>
+
+            <!-- Database status. Starts as "checking" and is set once by boot()
+             in app.js, so what it shows is the result of a real request to
+             the API rather than a hopeful label. -->
+            <div id="account" class="acct-wrap"></div>
+
+            <div class="dbstat-wrap">
+                <button class="dbstat dbstat--wait" id="dbstat" type="button" aria-expanded="false"
+                    aria-haspopup="dialog">
+                    <span class="dbstat__dot" aria-hidden="true"></span>
+                    <span class="dbstat__text" id="dbstat-text">Checking database…</span>
+                    <svg class="dbstat__chev" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M8 10l4 4 4-4" />
+                    </svg>
+                </button>
+                <div id="dbpop-host"></div>
+            </div>
+            <p class="visually-hidden" id="dbstat-live" role="status" aria-live="polite"></p>
+
+            <div class="rail__foot">
+                <strong>Data sources</strong>
+                GEO GSE58137 · GSE33828<br>
+                UniProt · ChEMBL · DrugAge · PubMed
+            </div>
+        </aside>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Main                                                              -->
+        <!-- ---------------------------------------------------------------- -->
+        <main class="main" id="main">
+            <div id="app">
+                <div class="pagehead">
+                    <div>
+                        <div class="pagehead__eyebrow">Research dashboard</div>
+                        <h1 class="pagehead__title">Loading research data…</h1>
+                    </div>
+                </div>
+                <div class="grid grid--stats">
+                    <div class="skel skel--card"></div>
+                    <div class="skel skel--card"></div>
+                    <div class="skel skel--card"></div>
+                    <div class="skel skel--card"></div>
+                    <div class="skel skel--card"></div>
+                </div>
+            </div>
+
+            <footer class="foot">
+                <span>Human Aging AI · Research project 2026</span>
+                <span>Research prioritization only. Not a clinical age test, not a treatment claim.</span>
+            </footer>
+        </main>
+    </div>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <!-- Data first, then the code that reads it. Plain scripts, not ES modules,
+     so the page also works when index.html is opened straight off the disk. -->
+    <script src="data.js"></script>
+    <script src="structures.js"></script>
+
+    <script src="js/core.js"></script>
+    <script src="js/view-dashboard.js"></script>
+    <script src="js/view-gene.js"></script>
+    <script src="js/view-tools.js"></script>
+    <script src="js/view-pages.js"></script>
+    <script src="js/assistant.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+first terminal run server
+cd "J:\Human_Aging_AI\backend"
+py -m uvicorn backend.main:app --reload
+
+
+second terminal
+cd "J:\Human_Aging_AI\frontend"
+node server.js
+

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Databases and backups
+# The SQLite file is kept on purpose: it is what migrate_to_postgres.py reads.
+# Everything else that a run produces is not.
+*.db-journal
+*.db-wal
+*.db-shm
+*.bak
+backend/database/backups/
+
+# Secrets. DATABASE_URL carries the Supabase password, so it belongs in the
+# environment, never in a file that is committed.
+.env
+.env.*
+*.pem
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw downloaded data. These come from GEO and ChEMBL and are too large for
+# git; README-POSTGRES.md lists them and where each one came from.
+analysis/data/*.gz
+analysis/data/GPL10558-50081.txt
+analysis/data/chembl_compound_protein_evidence*.csv
+analysis/data/compound_evidence_step[34]*.csv
+age_prediction/data/*.gz
+age_prediction/data/expression_age_table.csv

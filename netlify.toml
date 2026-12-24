@@ -1,0 +1,14 @@
+# Netlify — Human Aging AI frontend
+# Put this file in the main project folder: J:\Human_Aging_AI\netlify.toml
+# Backend is live at https://jannatbilal.pythonanywhere.com
+# Do NOT add a trailing / or /api to the backend URL.
+
+[build]
+  publish = "frontend/public"
+  command = ""
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://jannatbilal.pythonanywhere.com/:splat"
+  status = 200
+  force = true

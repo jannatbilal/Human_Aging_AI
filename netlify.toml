@@ -9,6 +9,6 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://jannatbilal.pythonanywhere.com/:splat"
+  to = "https://human-aging-ai-api.vercel.app/:splat"
   status = 200
   force = true

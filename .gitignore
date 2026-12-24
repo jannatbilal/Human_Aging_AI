@@ -39,3 +39,7 @@ analysis/data/chembl_compound_protein_evidence*.csv
 analysis/data/compound_evidence_step[34]*.csv
 age_prediction/data/*.gz
 age_prediction/data/expression_age_table.csv
+# Internal files, not for GitHub
+original_command.txt
+Set-Location*.txt
+Run_the.txt

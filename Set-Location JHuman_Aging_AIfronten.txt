@@ -1,7 +1,0 @@
-for frontend run
-Set-Location "J:\Human_Aging_AI\frontend"
-node server.js
-
-for backend run
- Set-Location "J:\Human_Aging_AI\backend"
-py -m uvicorn backend.main:app --host 127.0.0.1 --port 8000

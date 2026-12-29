@@ -571,7 +571,7 @@ var ASSISTANT_TOPICS = [
                "do i need to sign in", "login", "permission", "free to use"],
         answer: function () {
             return {
-                html: "All of it is open. There is no sign-in, and nothing is held back.<br><br>" +
+                html: "All of it is open. The research data is open to read.<br><br>" +
                     "Every gene, every compound record, every score breakdown and every source link is on the site. " +
                     "The Score explorer exports to CSV, and the underlying datasets are public — " +
                     "GEO, UniProt, ChEMBL, PubMed and DrugAge are all named on the data page.<br><br>" +
@@ -665,7 +665,7 @@ function assistantMarkup() {
             '<header class="asst-head">' +
                 '<span class="asst-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-5.5A8 8 0 1 1 21 12Z"/></svg></span>' +
                 "<div><strong>Ask about this research</strong>" +
-                "<span>Answers only from this site's own data</span></div>" +
+                "<span>Website answers first, general explanations too</span></div>" +
                 '<button type="button" class="asst-x" id="asst-close" aria-label="Close">' +
                     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
                 "</button>" +
@@ -693,21 +693,109 @@ function asstPush(role, html, chips) {
 }
 
 /** A short pause before the reply, so an answer does not appear mid-keystroke. */
+function asstWebsiteContext(question) {
+
+    var f = asstFacts();
+
+    var lines = [
+        "Website: Human Aging AI — aging genes -> proteins -> prioritised anti-aging compounds. Research prioritisation only, not medical advice.",
+        "Candidate genes: " + f.total + " total, " + f.significant + " statistically significant (" + f.sigNames.join(", ") + "), " + (f.total - f.significant) + " exploratory, " + f.up + " rise with age, " + f.down + " fall with age.",
+        "Scored gene-compound records: " + f.records + ", covering " + f.withCompounds + " genes. Every record is pending review, not an approved treatment.",
+        "Score out of 100: evidence strength 35, lifespan evidence 20, gene importance 20, AI chemical score 10, proof completeness 10, protein features 5. AI cannot outrank direct evidence.",
+        "Age model honest results: MAE 9.76 years inside the original cohort (106 people, GEO GSE58137), 12.63 leave-one-cohort-out, 16.78 on 880 new people (GEO GSE33828), worse than guessing that cohort's average age. Pooled 6.21 is not external performance.",
+        "Protein features: AAC 20, DPC 400, k-mer 125, physicochemical 10 = 555 numbers per protein. Best ROC-AUC about 0.70. PSSM was not computed.",
+        "Compound AI: RDKit fingerprints trained on DrugAge, scaffold-split ROC-AUC 0.561, capped at 10 of 100 points.",
+        "Data sources: GEO GSE58137 and GSE33828, UniProt (89 of 100 proteins matched), ChEMBL, PubMed, DrugAge. Missing data is left blank, never invented.",
+        "Top scored records: " + ALL_RECORDS.slice(0, 5).map(function (r) {
+            return compoundName(r.compound) + " with " + r.gene + " (#" + r.rank + ", " + num(r.total, 1) + "/100, " + r.evidence + " evidence)";
+        }).join("; ") + "."
+    ];
+
+    /* The old fixed answer, when one matched, is useful website
+       reference text for the AI. The fallback "didn't follow" is not. */
+    try {
+        var fixed = asstAnswer(question);
+        var plain = String(fixed.html || "")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        if (plain && plain.indexOf("didn't follow") === -1) {
+            lines.push("Website reference for this question: " + plain);
+        }
+    } catch (e) { /* context above is enough */ }
+
+    return lines.join("\n").slice(0, 9000);
+
+}
+
 function asstReply(question) {
+
     var thread = document.getElementById("asst-thread");
+
     if (!thread) return;
 
     var wait = document.createElement("div");
+
     wait.className = "asst-msg asst-msg--bot asst-typing";
+
     wait.innerHTML = "<span></span><span></span><span></span>";
+
     thread.appendChild(wait);
+
     thread.scrollTop = thread.scrollHeight;
 
-    window.setTimeout(function () {
+    function fallback() {
         wait.remove();
         var result = asstAnswer(question);
         asstPush("bot", result.html, result.chips);
-    }, 340);
+    }
+
+    /* Previous working stays first: if the old chatbot already has a
+       good fixed answer for this question, show it exactly as before.
+       The AI only handles questions the old chatbot cannot answer,
+       plus exact why/meaning/explain follow-ups. Safety refusals
+       always stay with the old fixed answer. */
+    var fixed = asstAnswer(question);
+    var fixedPlain = String(fixed.html || "").replace(/<[^>]+>/g, " ");
+    var oldCannotAnswer = fixedPlain.indexOf("didn't follow") !== -1;
+    var isSafety = fixedPlain.indexOf("can't advise on taking") !== -1;
+    var wantsExact = /\b(why|explain|meaning|mean|difference between|example|simple words|in detail)\b/i.test(question);
+
+    if (!oldCannotAnswer && (isSafety || !wantsExact)) {
+        window.setTimeout(function () {
+            wait.remove();
+            asstPush("bot", fixed.html, fixed.chips);
+        }, 340);
+        return;
+    }
+
+    fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            question: question,
+            website_context: asstWebsiteContext(question)
+        })
+    })
+        .then(function (res) {
+            if (!res.ok) throw new Error("chat failed");
+            return res.json();
+        })
+        .then(function (data) {
+            var text = String(data.answer || "").trim();
+            if (!text) throw new Error("empty answer");
+            wait.remove();
+            var html = esc(text)
+                .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+                .replace(/\n/g, "<br>");
+            asstPush("bot", html, [
+                asstAsk("What are proteins?", "What are proteins?"),
+                asstAsk("How does the score work?", "how does the score work"),
+                asstAsk("What are the limitations?", "limitations")
+            ]);
+        })
+        .catch(fallback);
+
 }
 
 function asstSend(question) {

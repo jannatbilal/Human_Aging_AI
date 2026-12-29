@@ -37,6 +37,7 @@ from backend.auth_routes import router as auth_router
 from backend.compound_routes import router as compound_router
 from backend.review_routes import router as review_router
 from backend.ranking_routes import router as ranking_router
+from backend.chat_routes import router as chat_router
 
 from backend.gene_compound_manager import add_gene_compound_relationship
 
@@ -51,6 +52,7 @@ app.include_router(auth_router)
 app.include_router(compound_router)
 app.include_router(review_router)
 app.include_router(ranking_router)
+app.include_router(chat_router)
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent

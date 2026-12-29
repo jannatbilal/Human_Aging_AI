@@ -112,14 +112,14 @@ def chat(payload: ChatInput, request: Request):
 
     _rate_limit(request)
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip().strip('"').strip("'")
     if not api_key:
         raise HTTPException(
             status_code=503,
             detail="Chatbot AI is not configured yet.",
         )
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip().strip('"').strip("'")
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
         f"{model}:generateContent"
@@ -142,7 +142,7 @@ def chat(payload: ChatInput, request: Request):
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {
                     "temperature": 0.3,
-                    "maxOutputTokens": 700,
+                    "maxOutputTokens": 2000,
                 },
             },
             timeout=30,
@@ -159,9 +159,21 @@ def chat(payload: ChatInput, request: Request):
             detail="Chatbot free limit reached for now. Please try again later.",
         )
     if not response.ok:
+        # Show Google's own error message (never the API key) so a
+        # wrong model name or key problem can be seen and fixed.
+        provider_detail = ""
+        try:
+            provider_detail = (
+                response.json().get("error", {}).get("message", "")
+            )
+        except ValueError:
+            provider_detail = response.text[:300]
         raise HTTPException(
             status_code=502,
-            detail="Chatbot AI returned an error. Please try again.",
+            detail=(
+                f"Chatbot AI error {response.status_code} "
+                f"for model {model}: {provider_detail[:300]}"
+            ),
         )
 
     try:
